@@ -275,7 +275,7 @@ export function Navigator() {
           <nav
             id="mobile-sections"
             aria-label="Mobile portfolio sections"
-            className="mb-2 grid grid-cols-2 border border-border bg-background p-3 shadow-lg"
+            className="mb-2 grid max-h-[65svh] grid-cols-2 auto-rows-min overflow-y-auto overscroll-contain border border-border bg-background p-2 shadow-lg"
           >
             {visibleSections.map((section, i) => {
               const Icon = sectionIcon(section.id, mode);
@@ -285,9 +285,9 @@ export function Navigator() {
                   variant="ghost"
                   onClick={() => jump(section.id)}
                   aria-current={active === section.id ? "location" : undefined}
-                  className={`h-12 justify-start rounded-none ${active === section.id ? "text-signal" : "text-foreground"}`}
+                  className={`h-auto min-h-12 w-full min-w-0 justify-start gap-2 whitespace-normal rounded-none px-2 py-2 ${active === section.id ? "text-signal" : "text-foreground"}`}
                 >
-                  <span className="t-meta text-muted-foreground">
+                  <span className="t-meta shrink-0 text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <Icon
@@ -300,8 +300,8 @@ export function Navigator() {
                         : "text-muted-foreground"
                     }
                   />
-                  {section.label}
-                  <ArrowUpRight className="ml-auto" />
+                  <span className="mobile-index-label">{section.label}</span>
+                  <ArrowUpRight className="ml-auto shrink-0" />
                 </Button>
               );
             })}
@@ -317,9 +317,9 @@ export function Navigator() {
           }}
           className="portfolio-header h-12 w-full justify-between rounded-none px-4"
         >
-          <span className="t-meta text-muted-foreground">Index</span>
-          <span>{label}</span>
-          {navExpanded ? <X /> : <ChevronDown />}
+          <span className="t-meta shrink-0 text-muted-foreground">Index</span>
+          <span className="mobile-index-current">{label}</span>
+          {navExpanded ? <X className="shrink-0" /> : <ChevronDown className="shrink-0" />}
         </Button>
       </div>
     </>
