@@ -45,11 +45,10 @@ const ABOUT = {
     ],
   },
   mgmt: {
-    lede: "PGDM student learning how customer and market insight can inform better business decisions.",
+    lede: "B.Tech shaped a management mindset in me: I began noticing the people, projects and resources behind every technical outcome.",
     body: [
-      "Moving from Electrical and Electronics Engineering into management has shifted my attention from how systems operate to how organisations understand the people they serve.",
-      "B.Tech also taught me that a technical outcome depends on more than the engineering itself. Projects need coordination, time and resource allocation, and steady delivery. Seeing that connection helped me understand why I wanted to study management.",
-      "I’m interested in financial-services marketing, where brand promises meet practical customer needs.",
+      "At MITS, coordinating technical events and project work made this practical: budgets, suppliers, timelines and teams all influenced delivery.",
+      "That experience drew me to a PGDM. I’m now pursuing marketing, where I want to bring this perspective to understanding customers and building relevant brands.",
     ],
   },
 };
