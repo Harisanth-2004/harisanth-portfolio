@@ -1496,7 +1496,7 @@ html.dark[data-mode="mgmt"] {
 @media (max-width: 639px) {
   .portfolio-hero {
     height: auto;
-    min-height: 30rem;
+    min-height: 28.5rem;
     padding-bottom: 2rem;
   }
   .portfolio-hero .hero-scrim {
