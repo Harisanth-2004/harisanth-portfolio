@@ -1525,3 +1525,8 @@ html.dark[data-mode="mgmt"] {
     white-space: nowrap;
   }
 }
+@media (max-width: 480px) {
+  .portfolio-mobile-index #mobile-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
