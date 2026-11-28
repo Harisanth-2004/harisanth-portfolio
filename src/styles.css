@@ -1491,3 +1491,37 @@ html.dark[data-mode="mgmt"] {
   }
 }
 
+
+/* Let the phone hero end with its buttons instead of reserving portrait space. */
+@media (max-width: 639px) {
+  .portfolio-hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+  .portfolio-hero .hero-scrim {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 6rem 1.25rem 0;
+  }
+  .portfolio-hero .hero-scrim-management {
+    padding-top: 6rem;
+  }
+  .mobile-index-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .mobile-index-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding-inline: 0.5rem;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
