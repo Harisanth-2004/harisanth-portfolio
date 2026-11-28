@@ -990,7 +990,7 @@ html.dark[data-mode="mgmt"] {
 }
 @media (max-width: 639px) {
   .hero-portrait {
-    display: block;
+    display: none;
     top: auto;
     right: 0.75rem;
     bottom: 0;
