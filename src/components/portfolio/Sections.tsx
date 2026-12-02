@@ -401,35 +401,36 @@ export function Sections() {
       <Section id="education" number="03" title="Educational Background">
         <div className="education-stack">
           {c.education.map((item, index) => (
-            <article
-              key={item.degree}
-              className="education-stack-card education-row border border-border bg-surface px-5 py-6 sm:px-6 sm:py-8"
-              data-stack-index={index}
-            >
-              <span className="institution-mark" aria-hidden="true">
-                {item.logo ? (
-                  <img
-                    src={item.logo}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className={item.logoShape === "wide" ? "institution-logo-wide" : ""}
-                    onError={(event) => {
-                      event.currentTarget.hidden = true;
-                    }}
-                  />
-                ) : null}
-                <span>{item.monogram}</span>
-              </span>
-              <div className="education-copy">
-                <h3 className="education-institution">{item.institution}</h3>
-                <p className="education-degree">{item.degree}</p>
-                <p className="education-meta">
-                  <span>{item.period}</span>
-                  {item.note && <span>{item.note}</span>}
-                </p>
-              </div>
-            </article>
+            <div className="education-stack-stage" key={item.degree}>
+              <article
+                className="education-stack-card education-row border border-border bg-surface px-5 py-6 sm:px-6 sm:py-8"
+                data-stack-index={index}
+              >
+                <span className="institution-mark" aria-hidden="true">
+                  {item.logo ? (
+                    <img
+                      src={item.logo}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={item.logoShape === "wide" ? "institution-logo-wide" : ""}
+                      onError={(event) => {
+                        event.currentTarget.hidden = true;
+                      }}
+                    />
+                  ) : null}
+                  <span>{item.monogram}</span>
+                </span>
+                <div className="education-copy">
+                  <h3 className="education-institution">{item.institution}</h3>
+                  <p className="education-degree">{item.degree}</p>
+                  <p className="education-meta">
+                    <span>{item.period}</span>
+                    {item.note && <span>{item.note}</span>}
+                  </p>
+                </div>
+              </article>
+            </div>
           ))}
         </div>
       </Section>

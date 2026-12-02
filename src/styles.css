@@ -396,8 +396,15 @@ html.dark[data-mode="mgmt"] {
 }
 .education-stack {
   display: grid;
-  gap: 1rem;
-  padding-bottom: 7rem;
+  padding-bottom: 4rem;
+}
+.education-stack-stage {
+  position: relative;
+  min-height: 72vh;
+  margin-bottom: -24vh;
+}
+.education-stack-stage:last-child {
+  margin-bottom: 0;
 }
 .education-stack-card {
   position: sticky;
@@ -419,11 +426,11 @@ html.dark[data-mode="mgmt"] {
   --stack-offset: 1.6rem;
 }
 @media (max-width: 767px) {
-  .education-stack-card {
-    position: static;
-    top: auto;
-    z-index: auto;
-    box-shadow: none;
+  .education-stack-card[data-stack-index="1"] {
+    --stack-offset: 1.25rem;
+  }
+  .education-stack-card[data-stack-index="2"] {
+    --stack-offset: 2.5rem;
   }
 }
 .institution-mark {
@@ -1691,4 +1698,13 @@ html.dark[data-mode="mgmt"] {
     z-index: auto;
     box-shadow: none;
   }
+  .education-stack {
+    padding-bottom: 0;
+  }
+  .education-stack-stage,
+  .education-stack-stage:last-child {
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
 }
+
