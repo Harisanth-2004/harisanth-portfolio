@@ -987,11 +987,8 @@ export function Sections() {
                     id="learning-team-title"
                     className="font-grotesk text-2xl font-semibold tracking-tight sm:text-3xl"
                   >
-                    PGDM learning team
+                    Learning team
                   </h3>
-                  <p className="t-body mt-2 text-muted-foreground">
-                    Meet the peers I learn alongside at MBS.
-                  </p>
                 </div>
               </div>
               <ul className="learning-team-list mt-4 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
