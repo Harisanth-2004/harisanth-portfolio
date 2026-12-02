@@ -443,6 +443,12 @@ html.dark[data-mode="mgmt"] {
 .hobby-card {
   min-height: 12rem;
 }
+.photography-card-wrap {
+  min-width: 0;
+}
+.hobbies-grid.photography-is-open {
+  grid-template-columns: minmax(0, 1fr);
+}
 .hobby-card-trigger {
   appearance: none;
   color: inherit;
@@ -477,13 +483,6 @@ html.dark[data-mode="mgmt"] {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-.photography-frame figcaption {
-  padding-top: 0.5rem;
-  color: var(--muted-foreground);
-}
-.photography-index {
-  color: var(--signal);
 }
 @media (min-width: 640px) {
   .photography-grid {

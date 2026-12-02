@@ -71,20 +71,18 @@ const LEARNING_TEAM = [
 ];
 
 const PHOTOGRAPHS = [
-  { src: "qutub-minar-flight.jpeg", alt: "Qutub Minar rising into open sky as a plane passes nearby.", caption: "Qutub Minar / flight", width: 960, height: 1280 },
-  { src: "red-fort-detail.jpeg", alt: "Red sandstone walls and towers in warm evening light.", caption: "Red sandstone / evening", width: 960, height: 1280 },
-  { src: "lotus-temple-bird.jpeg", alt: "The Lotus Temple framed against blue sky, with a bird above it.", caption: "Lotus Temple / bird", width: 960, height: 1280 },
-  { src: "stone-pavilion.jpeg", alt: "A rooftop pavilion and stone architecture in late sunlight.", caption: "Rooftop pavilion", width: 960, height: 1280 },
-  { src: "pendant-lights.jpeg", alt: "Pendant lights receding through a dim interior.", caption: "Pendant lights", width: 576, height: 1280 },
-  { src: "sunlit-arched-facade.jpeg", alt: "An ornate arched stone facade lit by the low sun.", caption: "Arched facade / late light", width: 960, height: 1280 },
-  { src: "window-palms.jpeg", alt: "Palm leaves seen through a window from a dark room.", caption: "Window / palms", width: 608, height: 1080 },
-  { src: "plant-shelves.jpeg", alt: "Layered indoor plant shelves beneath a pendant lamp.", caption: "Plants / shelves", width: 576, height: 1280 },
-  { src: "fort-paragon-sign.jpeg", alt: "The Fort Paragon sign partly framed by dense greenery.", caption: "Fort Paragon / foliage", width: 960, height: 1280 },
-  { src: "dark-suv-night-wide.jpeg", alt: "A dark SUV at night, shown in a vertical 90-degree rotation.", caption: "Dark SUV / rotated frame", width: 577, height: 1280 },
-  { src: "suv-headlamp.jpeg", alt: "Close view of a black SUV's headlamp, grille and reflections.", caption: "Headlamp / reflections", width: 576, height: 1280 },
-  { src: "dark-suv-night-frame-two.jpeg", alt: "A second dark SUV night photograph shown in a vertical 90-degree rotation.", caption: "Dark SUV / second rotated frame", width: 577, height: 1280 },
-  { src: "1930s-sign.jpeg", alt: "A circular wooden sign for a nostalgic restaurant, lit from above.", caption: "1930s / wall sign", width: 576, height: 1280 },
-  { src: "hanging-garden.jpeg", alt: "Hanging foliage and warm lights inside a leafy restaurant.", caption: "Hanging garden", width: 719, height: 1280 },
+  { src: "qutub-minar-flight.jpeg", alt: "Qutub Minar rising into open sky as a plane passes nearby.", width: 960, height: 1280 },
+  { src: "red-fort-detail.jpeg", alt: "Red sandstone walls and towers in warm evening light.", width: 960, height: 1280 },
+  { src: "lotus-temple-bird.jpeg", alt: "The Lotus Temple framed against blue sky, with a bird above it.", width: 960, height: 1280 },
+  { src: "stone-pavilion.jpeg", alt: "A rooftop pavilion and stone architecture in late sunlight.", width: 960, height: 1280 },
+  { src: "pendant-lights.jpeg", alt: "Pendant lights receding through a dim interior.", width: 576, height: 1280 },
+  { src: "sunlit-arched-facade.jpeg", alt: "An ornate arched stone facade lit by the low sun.", width: 960, height: 1280 },
+  { src: "window-palms.jpeg", alt: "Palm leaves seen through a window from a dark room.", width: 608, height: 1080 },
+  { src: "plant-shelves.jpeg", alt: "Layered indoor plant shelves beneath a pendant lamp.", width: 576, height: 1280 },
+  { src: "fort-paragon-sign.jpeg", alt: "The Fort Paragon sign partly framed by dense greenery.", width: 960, height: 1280 },
+  { src: "dark-suv-night-wide.jpeg", alt: "A dark SUV photographed sideways at night.", width: 577, height: 1280 },
+  { src: "suv-headlamp.jpeg", alt: "Close view of a black SUV's headlamp, grille and reflections.", width: 576, height: 1280 },
+  { src: "1930s-sign.jpeg", alt: "A circular wooden sign for a nostalgic restaurant, lit from above.", width: 576, height: 1280 },
 ];
 
 const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
@@ -502,7 +500,9 @@ export function Sections() {
         )}
       </Section>
       <Section id="hobbies" number="05" title="Hobbies & interests">
-        <div className="hobbies-grid grid gap-3 md:grid-cols-3">
+        <div
+          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
+        >
           {[
             {
               title: "Photography",
@@ -521,33 +521,69 @@ export function Sections() {
             },
           ].map(({ title, detail, Icon }, index) => (
             title === "Photography" ? (
-              <button
+              <div
                 key={title}
-                type="button"
-                className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
+                className="photography-card-wrap"
                 data-reveal
-                aria-expanded={photographyOpen}
-                aria-controls="photography-gallery"
-                onClick={() => setPhotographyOpen((open) => !open)}
               >
-                <span className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                  <span className="flex items-center gap-3 text-signal">
-                    <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                    <ChevronDown
-                      size={16}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                      className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
-                    />
+                <button
+                  type="button"
+                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
+                  aria-expanded={photographyOpen}
+                  aria-controls="photography-gallery"
+                  onClick={() => setPhotographyOpen((open) => !open)}
+                >
+                  <span className="flex items-center justify-between border-b border-border pb-4">
+                    <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
+                    <span className="flex items-center gap-3 text-signal">
+                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+                      <ChevronDown
+                        size={16}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
+                      />
+                    </span>
                   </span>
-                </span>
-                <span className="t-title mt-5 block">{title}</span>
-                <span className="t-body mt-3 block text-muted-foreground">{detail}</span>
-                <span className="t-meta mt-5 block text-signal" aria-hidden="true">
-                  {photographyOpen ? "Close photo series" : "View photo series"}
-                </span>
-              </button>
+                  <span className="t-title mt-5 block">{title}</span>
+                  <span className="t-body mt-3 block text-muted-foreground">{detail}</span>
+                  <span className="t-meta mt-5 block text-signal" aria-hidden="true">
+                    {photographyOpen ? "Close photo series" : "View photo series"}
+                  </span>
+                </button>
+                <div
+                  id="photography-gallery"
+                  className="photography-edit mt-8 border-t border-border pt-6"
+                  role="region"
+                  aria-label="Selected photographs"
+                  hidden={!photographyOpen}
+                >
+                  {photographyOpen && (
+                    <>
+                      <div className="mb-5 flex items-end justify-between gap-4">
+                        <h3 className="t-title">Selected photographs</h3>
+                        <span className="t-meta text-muted-foreground">12 photographs</span>
+                      </div>
+                      <div className="photography-grid">
+                        {PHOTOGRAPHS.map((photo) => (
+                          <figure className="photography-frame" key={photo.src}>
+                            <div className="photography-image-frame">
+                              <img
+                                src={`/photography/${photo.src}`}
+                                width={photo.width}
+                                height={photo.height}
+                                alt={photo.alt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </figure>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
             ) : (
               <article
                 key={title}
@@ -563,42 +599,6 @@ export function Sections() {
               </article>
             )
           ))}
-        </div>
-        <div
-          id="photography-gallery"
-          className="photography-edit mt-8 border-t border-border pt-6"
-          role="region"
-          aria-label="Selected photographs"
-          hidden={!photographyOpen}
-        >
-          {photographyOpen && (
-            <>
-              <div className="mb-5 flex items-end justify-between gap-4">
-                <h3 className="t-title">Selected photographs</h3>
-                <span className="t-meta text-muted-foreground">PERSONAL WORK / 01—14</span>
-              </div>
-              <div className="photography-grid">
-                {PHOTOGRAPHS.map((photo, index) => (
-                  <figure className="photography-frame" key={photo.src}>
-                    <div className="photography-image-frame">
-                      <img
-                        src={`/photography/${photo.src}`}
-                        width={photo.width}
-                        height={photo.height}
-                        alt={photo.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <figcaption className="t-meta">
-                      <span className="photography-index">{String(index + 1).padStart(2, "0")} / </span>
-                      {photo.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </>
-          )}
         </div>
       </Section>
       {c.projects.length > 0 && (
