@@ -375,6 +375,30 @@ html.dark[data-mode="mgmt"] {
   align-items: flex-start;
   gap: 1rem;
 }
+.education-stack {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 7rem;
+}
+.education-stack-card {
+  position: sticky;
+  top: calc(4.75rem + var(--stack-offset));
+  z-index: var(--stack-index);
+  box-shadow: 0 16px 28px -28px
+    color-mix(in oklab, var(--foreground) 75%, transparent);
+}
+.education-stack-card[data-stack-index="0"] {
+  --stack-index: 1;
+  --stack-offset: 0rem;
+}
+.education-stack-card[data-stack-index="1"] {
+  --stack-index: 2;
+  --stack-offset: 0.8rem;
+}
+.education-stack-card[data-stack-index="2"] {
+  --stack-index: 3;
+  --stack-offset: 1.6rem;
+}
 .institution-mark {
   position: relative;
   display: flex;
@@ -1629,6 +1653,12 @@ html.dark[data-mode="mgmt"] {
   }
   .initial-loader-fill {
     transform: scaleX(1);
+  }
+  .education-stack-card {
+    position: static;
+    top: auto;
+    z-index: auto;
+    box-shadow: none;
   }
 }
 

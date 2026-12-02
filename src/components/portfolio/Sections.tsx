@@ -338,12 +338,12 @@ export function Sections() {
         </p>
       </Section>
       <Section id="education" number="02" title="Educational Background">
-        <div>
-          {c.education.map((item) => (
+        <div className="education-stack">
+          {c.education.map((item, index) => (
             <article
               key={item.degree}
-              data-reveal
-              className="education-row border border-border bg-surface/40 px-5 py-6 sm:px-6 sm:py-8"
+              className="education-stack-card education-row border border-border bg-surface px-5 py-6 sm:px-6 sm:py-8"
+              data-stack-index={index}
             >
               <span className="institution-mark" aria-hidden="true">
                 {item.logo ? (
