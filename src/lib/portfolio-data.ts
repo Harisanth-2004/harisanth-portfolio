@@ -7,6 +7,7 @@ export type Mode = "eng" | "mgmt";
 
 export const SECTIONS = [
   { id: "about", label: "About" },
+  { id: "philosophy", label: "My philosophy" },
   { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
   { id: "clubs", label: "Club activities" },
@@ -528,4 +529,3 @@ export const COMPETITORS = [
   "Kerala Bank",
   "Muthoot FinCorp",
 ];
-

@@ -19,6 +19,7 @@ import {
   Megaphone,
   Music2,
   Phone,
+  Quote,
   Target,
   TrendingUp,
   Trophy,
@@ -87,6 +88,7 @@ const PHOTOGRAPHS = [
 
 const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
   about: UserRound,
+  philosophy: Quote,
   education: GraduationCap,
   experience: BriefcaseBusiness,
   goals: Target,
@@ -251,28 +253,29 @@ export function Sections() {
 
   const contentLinks: [string, string, SectionId][] = [
     ["01", "Introduction", "about"],
-    ["02", "Educational Background", "education"],
-    ["03", "Skills", "skills"],
-    ["04", "Projects and achievements", "projects"],
+    ["02", "My philosophy", "philosophy"],
+    ["03", "Educational Background", "education"],
+    ["04", "Skills", "skills"],
+    ["05", "Projects and achievements", "projects"],
   ];
   if (selected === "mgmt") {
     contentLinks.push(
-      ["05", "Career Goals", "goals"],
-      ["06", "Personal Reflections", "reflections"],
-      ["07", "Future Development Plan", "development"],
+      ["06", "Career Goals", "goals"],
+      ["07", "Personal Reflections", "reflections"],
+      ["08", "Future Development Plan", "development"],
     );
   } else {
-    contentLinks.push(["05", "Achievements", "achievements"]);
+    contentLinks.push(["06", "Achievements", "achievements"]);
   }
   contentLinks.push(
-    [selected === "mgmt" ? "08" : "06", "Experience", "experience"],
-    [selected === "mgmt" ? "09" : "07", "Club activities", "clubs"],
-    [selected === "mgmt" ? "10" : "08", "Hobbies & interests", "hobbies"],
-    [selected === "mgmt" ? "11" : "09", "Certifications", "certifications"],
+    [selected === "mgmt" ? "09" : "07", "Experience", "experience"],
+    [selected === "mgmt" ? "10" : "08", "Club activities", "clubs"],
+    [selected === "mgmt" ? "11" : "09", "Hobbies & interests", "hobbies"],
+    [selected === "mgmt" ? "12" : "10", "Certifications", "certifications"],
     ...(selected === "mgmt"
-      ? [["12", "Campus life", "achievements"] as [string, string, SectionId]]
+      ? [["13", "Campus life", "achievements"] as [string, string, SectionId]]
       : []),
-    [selected === "mgmt" ? "13" : "10", "Contact", "contact"],
+    [selected === "mgmt" ? "14" : "11", "Contact", "contact"],
   );
 
   return (
@@ -337,7 +340,40 @@ export function Sections() {
           {PERSON.location} <span className="mx-3 text-signal">↗</span> {c.code}
         </p>
       </Section>
-      <Section id="education" number="02" title="Educational Background">
+      <Section id="philosophy" number="02" title="My philosophy">
+        <div className="philosophy-layout" data-reveal>
+          <blockquote className="philosophy-quote">
+            <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+              “Munde munde matir bhinna.”
+            </p>
+            <p className="philosophy-translation">In every head, a different mind.</p>
+            <footer className="t-meta mt-5 text-muted-foreground">
+              A phrase I came across at an art exhibit by Jyoti Bhatt
+            </footer>
+          </blockquote>
+          <div className="philosophy-copy t-body text-muted-foreground">
+            <p>
+              I take it to mean more than simply having different opinions. Each
+              of us sees a situation through a different life: our experiences,
+              priorities, hopes, and fears shape what seems right.
+            </p>
+            <p>
+              That difference becomes clearest when a decision has to be made.
+              Every choice carries tradeoffs, and no decision will satisfy
+              everyone. Trying to earn universal approval can make us avoid the
+              responsibility of choosing at all.
+            </p>
+            <p>
+              For me, a good decision begins with listening carefully, being
+              honest about who and what may be affected, and choosing with care.
+              Disagreement is not always proof that a choice was wrong; it is a
+              reason to explain the thinking, stay humble, and remain open to
+              changing course when new understanding calls for it.
+            </p>
+          </div>
+        </div>
+      </Section>
+      <Section id="education" number="03" title="Educational Background">
         <div className="education-stack">
           {c.education.map((item, index) => (
             <article
@@ -374,7 +410,7 @@ export function Sections() {
       </Section>
       <Section
         id="experience"
-        number="03"
+        number="04"
         title={
           selected === "eng"
             ? "Industrial internships"
@@ -435,7 +471,7 @@ export function Sections() {
           ))}
         </Accordion>
       </Section>
-      <Section id="clubs" number="04" title="Club activities">
+      <Section id="clubs" number="05" title="Club activities">
         <div className="club-grid grid gap-3 md:grid-cols-2">
           {c.clubs.map((activity, index) => (
             <article
@@ -499,7 +535,7 @@ export function Sections() {
           </figure>
         )}
       </Section>
-      <Section id="hobbies" number="05" title="Hobbies & interests">
+      <Section id="hobbies" number="06" title="Hobbies & interests">
         <div
           className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
         >
@@ -602,7 +638,7 @@ export function Sections() {
         </div>
       </Section>
       {c.projects.length > 0 && (
-        <Section id="projects" number="06" title="Projects and achievements">
+        <Section id="projects" number="07" title="Projects and achievements">
           {c.projects.map((project, i) => (
             <article
               key={project.id}
@@ -701,7 +737,7 @@ export function Sections() {
           ))}
         </Section>
       )}
-      <Section id="skills" number="07" title="Skills">
+      <Section id="skills" number="08" title="Skills">
         <div className="grid gap-x-12 md:grid-cols-2">
           {c.skills.map((group, i) => (
             <article
@@ -726,7 +762,7 @@ export function Sections() {
           ))}
         </div>
       </Section>
-      <Section id="certifications" number="08" title="Certifications">
+      <Section id="certifications" number="09" title="Certifications">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="t-meta text-muted-foreground">
             {c.code} / {String(c.certifications.length).padStart(2, "0")}{" "}
@@ -809,7 +845,7 @@ export function Sections() {
       </Section>
       <Section
         id="achievements"
-        number="09"
+        number="10"
         title={selected === "mgmt" ? "Campus & community" : "A few milestones"}
       >
         {selected === "eng" && (
@@ -1077,7 +1113,7 @@ export function Sections() {
         </div>
       </Section>
       {selected === "mgmt" && c.careerGoals && (
-        <Section id="goals" number="10" title="Career goals">
+        <Section id="goals" number="11" title="Career goals">
           <div className="career-goals-grid">
             <article className="career-goal-panel" data-reveal>
               <header className="career-goal-heading">
@@ -1123,7 +1159,7 @@ export function Sections() {
       {selected === "mgmt" && internshipReflection?.reflection && (
         <Section
           id="reflections"
-          number="11"
+          number="12"
           title="Personal Reflections"
         >
           <div className="internship-reflection" data-reveal>
@@ -1213,7 +1249,7 @@ export function Sections() {
       {selected === "mgmt" && c.futureDevelopment && (
         <Section
           id="development"
-          number="12"
+          number="13"
           title="Future Development Plan"
         >
           <p className="t-body mb-7 max-w-[66ch] text-muted-foreground">
@@ -1235,7 +1271,7 @@ export function Sections() {
       )}
       <Section
         id="contact"
-        number={selected === "mgmt" ? "13" : "10"}
+        number={selected === "mgmt" ? "14" : "11"}
         title="Let’s connect"
       >
         <div data-reveal>
@@ -1285,4 +1321,3 @@ export function Sections() {
     </div>
   );
 }
-

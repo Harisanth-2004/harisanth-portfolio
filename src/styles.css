@@ -370,6 +370,25 @@ html.dark[data-mode="mgmt"] {
   display: grid;
   gap: 32px;
 }
+.philosophy-layout {
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.philosophy-quote {
+  align-self: start;
+  border-left: 2px solid var(--signal);
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+}
+.philosophy-translation {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--muted-foreground);
+}
+.philosophy-copy {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 66ch;
+}
 .education-row {
   display: flex;
   align-items: flex-start;
@@ -658,6 +677,10 @@ html.dark[data-mode="mgmt"] {
   .about-grid {
     grid-template-columns: 1.1fr 1fr;
     gap: 48px;
+  }
+  .philosophy-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
   }
   .experience-summary {
     grid-template-columns: 140px minmax(0, 1fr);
@@ -1669,4 +1692,3 @@ html.dark[data-mode="mgmt"] {
     box-shadow: none;
   }
 }
-

@@ -13,6 +13,7 @@ import {
   Mail,
   Megaphone,
   Moon,
+  Quote,
   Sun,
   Target,
   TrendingUp,
@@ -34,6 +35,7 @@ import { scrollToSection, usePortfolio } from "./state";
 
 const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   about: UserRound,
+  philosophy: Quote,
   education: GraduationCap,
   experience: Briefcase,
   goals: CalendarDays,
@@ -50,6 +52,7 @@ const SECTION_ICONS: Record<SectionId, LucideIcon> = {
 
 const DESKTOP_SECTION_LABELS: Record<SectionId, string> = {
   about: "Introduction",
+  philosophy: "Philosophy",
   education: "Education",
   experience: "Experience",
   goals: "Career goals",
@@ -325,4 +328,3 @@ export function Navigator() {
     </>
   );
 }
-
