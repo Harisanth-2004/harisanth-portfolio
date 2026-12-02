@@ -376,9 +376,12 @@ export const CONTENT: Record<Mode, ModeContent> = {
         location: "Palarivattom, Ernakulam, Kerala",
         date: "Oct 2026 — Present",
         summary:
-          "Recently joined the MarCom & Brand team in a work-integrated role, continuing in the same department after the marketing internship.",
+          "Continuing with Muthoot Finance’s MarCom & Brand team through a work-integrated role after my marketing internship.",
         details: [
-          "Joined the MarCom & Brand department in October 2026 through the work-integrated programme.",
+          "First project — Gold loans vs. selling gold: I compared selling gold outright with taking a gold loan and asked how each option serves a different customer need.",
+          "I reviewed advertisements from gold jewellers and buyers, NBFCs and banks. Sale ads stressed quick cash, short-term benefit and claimed best rates even for old gold, without an interest or repayment burden; loan ads stressed low interest, access to money while keeping ownership, and the family legacy of gold.",
+          "I mapped the choice to the customer’s situation: selling can fit a permanent cash need or an uncertain repayment path; a loan can fit a temporary gap when repayment is reliable and retaining the gold matters.",
+          "For an illustrative comparison, my report used a loan amount of up to 75% of market value and an assumed sale offer of 92%. These are scenario inputs, not guaranteed market quotes; actual offers depend on lender terms, gold quality and buyer valuation.",
         ],
       },
       {
