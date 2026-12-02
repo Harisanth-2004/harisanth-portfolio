@@ -231,7 +231,7 @@ export function Sections() {
                 scrollTrigger: {
                   trigger: nextCard,
                   start: "top bottom",
-                  end: "top top+=6rem",
+                  end: "top top+=96",
                   scrub: 0.35,
                 },
               },
