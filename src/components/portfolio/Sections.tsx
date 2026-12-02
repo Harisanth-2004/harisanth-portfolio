@@ -50,6 +50,26 @@ import yessTeamPhoto from "@/assets/yess-2024-technical-team.jpg";
 import ksumSelfiePhoto from "@/assets/ksum-iedc-team-selfie.jpg";
 import ksumCohortPhoto from "@/assets/ksum-iedc-cohort-jul-2025.jpg";
 
+const LEARNING_TEAM = [
+  { name: "Vicky Bishwas", url: "https://www.linkedin.com/in/vicky-bishwas/" },
+  {
+    name: "Thillai Kathir",
+    url: "https://www.linkedin.com/in/thillai-kathir-26303a27a/",
+  },
+  {
+    name: "Thomas George",
+    url: "https://www.linkedin.com/in/thomas-george-171652330/",
+  },
+  {
+    name: "Gokula K Monish",
+    url: "https://www.linkedin.com/in/gokula-k-monish-4b0438220/",
+  },
+  {
+    name: "Achraj Yalamanchili",
+    url: "https://www.linkedin.com/in/achraj-yalamanchili-06426a394/",
+  },
+];
+
 const PHOTOGRAPHS = [
   { src: "qutub-minar-flight.jpeg", alt: "Qutub Minar rising into open sky as a plane passes nearby.", caption: "Qutub Minar / flight", width: 960, height: 1280 },
   { src: "red-fort-detail.jpeg", alt: "Red sandstone walls and towers in warm evening light.", caption: "Red sandstone / evening", width: 960, height: 1280 },
@@ -912,6 +932,87 @@ export function Sections() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+        )}
+        {selected === "mgmt" && (
+          <>
+            <figure
+              className="tarang-feature speak-india-feature mb-10 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
+              data-reveal
+            >
+              <div className="speak-india-photo overflow-hidden">
+                <img
+                  src="/images/speak-for-india-kerala-season-11.jpeg"
+                  alt="Harisanth and fellow Muthoot Business School speakers at Speak For India, Kerala Edition"
+                  width={1200}
+                  height={2133}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="tarang-caption flex flex-col justify-between gap-8 p-5 sm:p-7 lg:p-8">
+                <span className="t-meta text-signal">
+                  Muthoot Business School / Season 11
+                </span>
+                <div>
+                  <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+                    Speak For India<span className="text-signal">.</span>
+                  </h3>
+                  <p className="t-body mt-3 text-muted-foreground">
+                    I represented MBS with Arunima A S, Aleena L Maliackal and
+                    Nikhil R at St. Albert’s College. A draw assigned me to argue
+                    for the motion, “Kerala is a great place to live, but not to
+                    build a career.”
+                  </p>
+                  <p className="t-body mt-3 text-muted-foreground">
+                    With 90 seconds per speaker, I had to make a clear case
+                    quickly. Hearing the opposing arguments showed me how the
+                    same question can look different from another standpoint.
+                  </p>
+                </div>
+                <p className="t-meta border-t border-border pt-4 text-muted-foreground">
+                  Kerala Edition 2026–27 <span className="mx-2 text-signal">/</span>
+                  Intercollegiate debate
+                </p>
+              </figcaption>
+            </figure>
+
+            <section
+              aria-labelledby="learning-team-title"
+              className="learning-team mb-10 border-t border-border pt-6"
+              data-reveal
+            >
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3
+                    id="learning-team-title"
+                    className="font-grotesk text-2xl font-semibold tracking-tight sm:text-3xl"
+                  >
+                    PGDM learning team
+                  </h3>
+                  <p className="t-body mt-2 text-muted-foreground">
+                    Meet the peers I learn alongside at MBS.
+                  </p>
+                </div>
+              </div>
+              <ul className="learning-team-list mt-4 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+                {LEARNING_TEAM.map((member) => (
+                  <li key={member.url}>
+                    <a
+                      className="learning-team-link flex min-h-12 items-center justify-between gap-3 border-b border-border py-3 text-sm transition-colors hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                      href={member.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>{member.name}</span>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-muted-foreground">
+                        LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
         )}
         {selected === "eng" && (
           <figure
