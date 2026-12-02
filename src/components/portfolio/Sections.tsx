@@ -213,6 +213,31 @@ export function Sections() {
       () => {
         if (prefersReducedMotion()) return;
         const context = gsap.context(() => {
+          const educationCards = gsap.utils.toArray<HTMLElement>(
+            ".education-stack-card",
+          );
+          educationCards.slice(0, -1).forEach((card, index) => {
+            const nextCard = educationCards[index + 1];
+            if (!nextCard) return;
+
+            gsap.fromTo(
+              card,
+              { scale: 1, opacity: 1 },
+              {
+                scale: 0.92,
+                opacity: 0.68,
+                transformOrigin: "top center",
+                ease: "none",
+                scrollTrigger: {
+                  trigger: nextCard,
+                  start: "top bottom",
+                  end: "top top+=6rem",
+                  scrub: 0.35,
+                },
+              },
+            );
+          });
+
           gsap.utils
             .toArray<HTMLElement>("[data-reveal]")
             .forEach((element) => {
@@ -1321,3 +1346,4 @@ export function Sections() {
     </div>
   );
 }
+
