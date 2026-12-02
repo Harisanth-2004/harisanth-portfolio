@@ -399,6 +399,14 @@ html.dark[data-mode="mgmt"] {
   --stack-index: 3;
   --stack-offset: 1.6rem;
 }
+@media (max-width: 767px) {
+  .education-stack-card {
+    position: static;
+    top: auto;
+    z-index: auto;
+    box-shadow: none;
+  }
+}
 .institution-mark {
   position: relative;
   display: flex;
