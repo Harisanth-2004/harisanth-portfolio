@@ -1157,6 +1157,57 @@ export function Sections() {
               </div>
             </div>
           </div>
+          <Accordion
+            type="single"
+            collapsible
+            className="leadership-reflection-panel mt-8 border border-border bg-surface/40"
+          >
+            <AccordionItem value="leadership-lab-reflection" className="border-0">
+              <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
+                <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <span className="t-title">Leadership Lab</span>
+                  <span className="text-sm font-normal text-muted-foreground">
+                    A reflection on self-awareness and communication
+                  </span>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="space-y-4 border-t border-border px-5 pt-5 text-sm leading-relaxed text-muted-foreground sm:px-7 sm:pt-6">
+                <p>
+                  Leadership Lab at Muthoot Business School felt less like a
+                  lecture and more like a chance to notice how I show up. A
+                  power walk, receiving criticism constructively, and a series
+                  of presentations and activities helped me see how tone,
+                  posture, and small choices in delivery shape the way a message
+                  lands.
+                </p>
+                <p>
+                  For one analysis presentation, my team compared the same
+                  speech delivered by Qasi from Bigg Boss and Coach Jonathan
+                  Flowers, and also examined Hitler’s speeches. We focused on
+                  rhetoric and delivery—tone, body language, and persuasive
+                  technique—not on endorsing the speaker or their ideas. It
+                  pushed us to look closely at how a message is delivered, apart
+                  from who delivers it.
+                </p>
+                <p>
+                  Much of the learning came from trying, observing, and making
+                  mistakes ourselves. Our mentor, Preeti Kumari, helped us make
+                  sense of those discoveries instead of simply giving us
+                  answers. I also gave a one-to-two-minute speech on “Why Taking
+                  Responsibility Matters,” which made me think about how to
+                  express an idea clearly when time is limited.
+                </p>
+                <p>
+                  The sessions also introduced us to our Sages and Saboteurs:
+                  the strengths and doubts that can both influence our actions.
+                  I came away thinking that leadership starts with understanding
+                  my habits, strengths, blind spots, and reactions. I want to
+                  recognize those patterns and choose how to use them, rather
+                  than pretend one side of me is not there.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </Section>
       )}
       {selected === "mgmt" && c.futureDevelopment && (

@@ -192,6 +192,18 @@ html.dark[data-mode="mgmt"] {
   }
   body {
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(
+        ellipse 46rem 28rem at 92% 5rem,
+        color-mix(in oklab, var(--signal) 3.5%, transparent),
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 38rem 30rem at 7% 40rem,
+        color-mix(in oklab, var(--signal-2) 2.2%, transparent),
+        transparent 76%
+      );
+    background-repeat: no-repeat;
     color: var(--color-foreground);
     font-family: var(--f-text);
     font-size: 1rem;
@@ -1504,7 +1516,6 @@ html.dark[data-mode="mgmt"] {
   }
 }
 
-
 /* Let the phone hero end with its buttons instead of reserving portrait space. */
 @media (max-width: 639px) {
   .portfolio-hero {
@@ -1543,3 +1554,4 @@ html.dark[data-mode="mgmt"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
