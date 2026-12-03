@@ -1014,6 +1014,60 @@ export function Sections() {
               </figcaption>
             </figure>
 
+            <Accordion
+              type="single"
+              collapsible
+              className="mb-10 border border-border bg-surface/40"
+              data-reveal
+            >
+              <AccordionItem value="cbt-presentations" className="border-0">
+                <AccordionTrigger className="min-h-14 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
+                  <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <span className="t-title">Current Business Trends (CBT)</span>
+                    <span className="text-sm font-normal text-muted-foreground">
+                      Classroom presentations on business developments
+                    </span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="border-t border-border px-5 pb-6 pt-5 sm:px-7">
+                  <p className="t-body max-w-[70ch] text-muted-foreground">
+                    I presented on current business developments and looked
+                    beyond the headlines to their implications for customers,
+                    competition, investment and company strategy.
+                  </p>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                    <li className="border-t border-border pt-3">
+                      <p className="t-meta text-signal">01 / Digital payments</p>
+                      <p className="mt-2 text-sm leading-relaxed">
+                        UPI and Merchant Discount Rate (MDR), including merchant
+                        costs and potential customer impact.
+                      </p>
+                    </li>
+                    <li className="border-t border-border pt-3">
+                      <p className="t-meta text-signal">02 / Artificial intelligence</p>
+                      <p className="mt-2 text-sm leading-relaxed">
+                        The China AI bubble debate and the possibility of a
+                        market correction.
+                      </p>
+                    </li>
+                    <li className="border-t border-border pt-3">
+                      <p className="t-meta text-signal">03 / Semiconductors</p>
+                      <p className="mt-2 text-sm leading-relaxed">
+                        China’s race to develop AI chips.
+                      </p>
+                    </li>
+                    <li className="border-t border-border pt-3">
+                      <p className="t-meta text-signal">04 / Diversification</p>
+                      <p className="mt-2 text-sm leading-relaxed">
+                        GAIL’s proposed move into the data centre business and
+                        its potential use of existing infrastructure.
+                      </p>
+                    </li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+
             <section
               aria-labelledby="learning-team-title"
               className="learning-team mb-10 border-t border-border pt-6"
