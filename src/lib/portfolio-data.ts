@@ -6,15 +6,15 @@
 export type Mode = "eng" | "mgmt";
 
 export const SECTIONS = [
+  { id: "about", label: "Introduction" },
   { id: "education", label: "Education" },
-  { id: "certifications", label: "Certifications" },
-  { id: "about", label: "About" },
-  { id: "philosophy", label: "My philosophy" },
   { id: "experience", label: "Experience" },
-  { id: "clubs", label: "Club activities" },
-  { id: "hobbies", label: "Hobbies & interests" },
+  { id: "certifications", label: "Credentials" },
   { id: "projects", label: "Projects" },
-  { id: "achievements", label: "Achievements" },
+  { id: "clubs", label: "Club activities" },
+  { id: "achievements", label: "Campus Life" },
+  { id: "hobbies", label: "Hobbies & interests" },
+  { id: "philosophy", label: "My philosophy" },
   { id: "goals", label: "Career goals" },
   { id: "reflections", label: "Personal reflections" },
   { id: "development", label: "Future development plan" },
@@ -47,7 +47,7 @@ const ABOUT = {
     ],
   },
   mgmt: {
-    lede: "I’m developing into a manager who connects customer insight with the people, projects and resources behind execution.",
+    lede: "Manager shaped by engineering background: I began noticing the people, projects and resources behind every technical outcome.",
     body: [
       "Coordinating projects and student programmes taught me that good outcomes depend on people, budgets, suppliers and timelines as much as the idea itself.",
       "That perspective draws me to marketing, where customer understanding and thoughtful resource allocation can shape stronger brand decisions.",

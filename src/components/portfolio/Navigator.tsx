@@ -60,7 +60,7 @@ const DESKTOP_SECTION_LABELS: Record<SectionId, string> = {
   hobbies: "Hobbies",
   projects: "Projects",
   certifications: "Credentials",
-  achievements: "Achievements",
+  achievements: "Campus Life",
   testimonials: "Testimonials",
   contact: "Contact",
 };
@@ -145,7 +145,7 @@ export function Navigator() {
   };
   const label =
     active === "achievements" && mode === "mgmt"
-      ? "Campus life"
+      ? "Campus Life"
       : (SECTIONS.find((s) => s.id === active)?.label ?? "Introduction");
   const visibleSections = SECTIONS.filter(
     (section) =>
@@ -156,7 +156,7 @@ export function Navigator() {
       (section.id !== "development" || mode === "mgmt"),
   ).map((section) =>
     section.id === "achievements" && mode === "mgmt"
-      ? { ...section, label: "Campus life" }
+      ? { ...section, label: "Campus Life" }
       : section.id === "about"
         ? { ...section, label: "Introduction" }
         : section.id === "education"

@@ -255,7 +255,7 @@ export function Hero() {
             data-stagger
             className="hero-cta-group mt-8 flex flex-wrap gap-3"
           >
-            <HeroCta onClick={() => scrollToSection("education")} primary>
+            <HeroCta onClick={() => scrollToSection("about")} primary>
               Explore academics
             </HeroCta>
             <HeroCta onClick={() => setMode("mgmt")}>
@@ -303,7 +303,7 @@ export function Hero() {
             data-stagger
             className="hero-cta-group mt-8 flex flex-wrap gap-3"
           >
-            <HeroCta onClick={() => scrollToSection("education")} primary>
+            <HeroCta onClick={() => scrollToSection("about")} primary>
               Read profile
             </HeroCta>
             <HeroCta onClick={() => setMode("eng")}>

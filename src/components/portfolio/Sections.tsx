@@ -316,19 +316,15 @@ export function Sections() {
   if (mode === "neutral") return null;
 
   const contentLinks: [string, string, SectionId][] = [
-    ["01", "Educational Background", "education"],
-    ["02", "Certifications", "certifications"],
-    ["03", "Introduction", "about"],
-    ["04", "My philosophy", "philosophy"],
-    ["05", "Experience", "experience"],
+    ["01", "Introduction", "about"],
+    ["02", "Educational Background", "education"],
+    ["03", "Experience", "experience"],
+    ["04", "Credentials", "certifications"],
+    ["05", "Projects", "projects"],
     ["06", "Club activities", "clubs"],
-    ["07", "Hobbies & interests", "hobbies"],
-    ["08", "Projects and achievements", "projects"],
-    [
-      "09",
-      selected === "mgmt" ? "Campus life" : "Achievements",
-      "achievements",
-    ],
+    ["07", "Campus Life", "achievements"],
+    ["08", "Hobbies & interests", "hobbies"],
+    ["09", "My philosophy", "philosophy"],
   ];
   if (selected === "mgmt") {
     contentLinks.push(
@@ -354,7 +350,7 @@ export function Sections() {
           <Button
             variant="ghost"
             className="h-11 rounded-none px-0 text-xs"
-            onClick={() => scrollToSection("education")}
+            onClick={() => scrollToSection("about")}
           >
             Begin <ArrowDown />
           </Button>
@@ -391,7 +387,22 @@ export function Sections() {
             })}
         </nav>
       </div>
-      <Section id="education" number="01" title="Educational Background">
+      <Section id="about" number="01" title="Introduction">
+        <div className="about-grid" data-reveal>
+          <p className="t-lede max-w-[40ch]">{c.about.lede}</p>
+          <div className="space-y-6">
+            {c.about.body.map((p) => (
+              <p key={p} className="t-body text-muted-foreground">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+        <p className="t-meta mt-12 text-muted-foreground">
+          {PERSON.location} <span className="mx-3 text-signal">↗</span> {c.code}
+        </p>
+      </Section>
+      <Section id="education" number="02" title="Educational Background">
         <div className="education-list">
           {c.education.map((item) => (
             <article
@@ -428,7 +439,71 @@ export function Sections() {
           ))}
         </div>
       </Section>
-      <Section id="certifications" number="02" title="Certifications">
+      <Section
+        id="experience"
+        number="03"
+        title={
+          selected === "eng"
+            ? "Industrial internships"
+            : "Professional experience"
+        }
+      >
+        <Accordion
+          type="multiple"
+          value={expanded[selected]}
+          onValueChange={(value) =>
+            setExpanded((prev) => ({ ...prev, [selected]: value }))
+          }
+          className="experience-list grid gap-3"
+        >
+          {c.experience.map((item) => (
+            <AccordionItem
+              key={`${selected}-${item.id}`}
+              value={item.id}
+              className="experience-card"
+            >
+              <AccordionTrigger className="experience-trigger gap-5 py-7 hover:no-underline">
+                <span className="experience-summary flex-1">
+                  <span className="t-meta text-muted-foreground">
+                    {item.date}
+                  </span>
+                  <span>
+                    <span className="t-title block">{item.title}</span>
+                    <span className="mt-2 block text-sm text-signal">
+                      {item.org}
+                    </span>
+                    <span className="t-body mt-3 block font-normal text-muted-foreground">
+                      {item.summary}
+                    </span>
+                  </span>
+                </span>
+              </AccordionTrigger>
+              <ExperienceDetails open={expanded[selected].includes(item.id)}>
+                {item.location && (
+                  <p className="t-meta mb-5 text-muted-foreground">
+                    {item.location}
+                  </p>
+                )}
+                <ul className="space-y-3">
+                  {item.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex gap-4 text-sm leading-relaxed"
+                    >
+                      <span className="text-signal" aria-hidden>
+                        —
+                      </span>
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+                <SkillEvidence skills={item.skills} />
+              </ExperienceDetails>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Section>
+      <Section id="certifications" number="04" title="Certifications">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="t-meta text-muted-foreground">
             {c.code} / {String(c.certifications.length).padStart(2, "0")}{" "}
@@ -509,375 +584,8 @@ export function Sections() {
           })}
         </div>
       </Section>
-      <Section id="about" number="03" title="Introduction">
-        <div className="about-grid" data-reveal>
-          <p className="t-lede max-w-[40ch]">{c.about.lede}</p>
-          <div className="space-y-6">
-            {c.about.body.map((p) => (
-              <p key={p} className="t-body text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-        <p className="t-meta mt-12 text-muted-foreground">
-          {PERSON.location} <span className="mx-3 text-signal">↗</span> {c.code}
-        </p>
-      </Section>
-      <Section id="philosophy" number="04" title="My philosophy">
-        <div className="philosophy-layout" data-reveal>
-          <blockquote className="philosophy-quote">
-            <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
-              “Munde munde matir bhinna.”
-            </p>
-            <p className="philosophy-translation">
-              In every head, a different mind.
-            </p>
-            <footer className="t-meta mt-5 text-muted-foreground">
-              A phrase I came across at an art exhibit by Jyoti Bhatt
-            </footer>
-          </blockquote>
-          <div className="philosophy-copy t-body text-muted-foreground">
-            <p>
-              I take it to mean more than simply having different opinions. Each
-              of us sees a situation through a different life: our experiences,
-              priorities, hopes, and fears shape what seems right.
-            </p>
-            <p>
-              That difference becomes clearest when a decision has to be made.
-              Every choice carries tradeoffs, and no decision will satisfy
-              everyone. Trying to earn universal approval can make us avoid the
-              responsibility of choosing at all.
-            </p>
-            <p>
-              For me, a good decision begins with listening carefully, being
-              honest about who and what may be affected, and choosing with care.
-              Disagreement is not always proof that a choice was wrong; it is a
-              reason to explain the thinking, stay humble, and remain open to
-              changing course when new understanding calls for it.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="experience"
-        number="05"
-        title={
-          selected === "eng"
-            ? "Industrial internships"
-            : "Professional experience"
-        }
-      >
-        <Accordion
-          type="multiple"
-          value={expanded[selected]}
-          onValueChange={(value) =>
-            setExpanded((prev) => ({ ...prev, [selected]: value }))
-          }
-          className="experience-list grid gap-3"
-        >
-          {c.experience.map((item) => (
-            <AccordionItem
-              key={`${selected}-${item.id}`}
-              value={item.id}
-              className="experience-card"
-            >
-              <AccordionTrigger className="experience-trigger gap-5 py-7 hover:no-underline">
-                <span className="experience-summary flex-1">
-                  <span className="t-meta text-muted-foreground">
-                    {item.date}
-                  </span>
-                  <span>
-                    <span className="t-title block">{item.title}</span>
-                    <span className="mt-2 block text-sm text-signal">
-                      {item.org}
-                    </span>
-                    <span className="t-body mt-3 block font-normal text-muted-foreground">
-                      {item.summary}
-                    </span>
-                  </span>
-                </span>
-              </AccordionTrigger>
-              <ExperienceDetails open={expanded[selected].includes(item.id)}>
-                {item.location && (
-                  <p className="t-meta mb-5 text-muted-foreground">
-                    {item.location}
-                  </p>
-                )}
-                <ul className="space-y-3">
-                  {item.details.map((detail) => (
-                    <li
-                      key={detail}
-                      className="flex gap-4 text-sm leading-relaxed"
-                    >
-                      <span className="text-signal" aria-hidden>
-                        —
-                      </span>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-                <SkillEvidence skills={item.skills} />
-              </ExperienceDetails>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </Section>
-      <Section id="clubs" number="06" title="Club activities">
-        <div className="club-grid grid gap-3 md:grid-cols-2">
-          {c.clubs.map((activity, index) => (
-            <article
-              key={activity.club}
-              className="club-card border border-border bg-surface/40 p-5 sm:p-6"
-              data-reveal
-            >
-              <p className="t-meta text-signal">
-                {String(index + 1).padStart(2, "0")} / {activity.period}
-              </p>
-              <h3 className="t-title mt-5">{activity.role}</h3>
-              <p className="mt-2 text-sm text-signal">{activity.club}</p>
-              <p className="t-body mt-4 text-muted-foreground">
-                {activity.summary}
-              </p>
-              {selected === "mgmt" &&
-                activity.club === "Muthoot Business School Media Club" && (
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="mt-5 border-t border-border"
-                  >
-                    <AccordionItem value="ethnic-day" className="border-0">
-                      <AccordionTrigger className="min-h-12 gap-4 py-3 text-left text-sm hover:no-underline">
-                        Ethnic Day · 2 November 2026
-                      </AccordionTrigger>
-                      <AccordionContent className="pb-3 text-sm leading-relaxed text-muted-foreground">
-                        As part of the PGDM media team, I helped organise an
-                        Ethnic Day with games and entertainment, and covered the
-                        event using my phone.
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                )}
-            </article>
-          ))}
-        </div>
-        {selected === "eng" && (
-          <figure
-            className="tarang-feature ksum-feature mt-8 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
-            data-reveal
-          >
-            <div className="ksum-gallery overflow-hidden">
-              <img
-                src={ksumSelfiePhoto}
-                alt="IEDC MITS team on an invited innovation tour at Kerala Startup Mission, Calicut"
-                width={1280}
-                height={960}
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                src={ksumCohortPhoto}
-                alt="Student group at Kerala Startup Mission, Kochi, during a visit connected to IEEE CORE"
-                width={1280}
-                height={848}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
-              <span className="t-meta text-signal">
-                Field note / IEDC MITS · IEEE
-              </span>
-              <div>
-                <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Innovation tours<span className="text-signal">.</span>
-                </h3>
-                <p className="t-body mt-3 text-muted-foreground">
-                  An invited IEDC MITS innovation tour at KSUM Calicut, and a
-                  separate KSUM Kochi visit connected with CORE, organised by
-                  IEEE.
-                </p>
-              </div>
-              <p className="t-meta border-t border-border pt-4 text-muted-foreground">
-                KSUM Calicut <span className="mx-2 text-signal">/</span> KSUM
-                Kochi
-              </p>
-            </figcaption>
-          </figure>
-        )}
-      </Section>
-      <Section id="hobbies" number="07" title="Hobbies & interests">
-        <div
-          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
-        >
-          {[
-            {
-              title: "Photography",
-              detail:
-                "Off-center frames, close details and familiar places seen differently.",
-              Icon: Camera,
-            },
-            {
-              title: "Music",
-              detail:
-                "Listening to music is one of my favourite ways to reset and recharge.",
-              Icon: Music2,
-            },
-            {
-              title: "Cars",
-              detail:
-                "I have a lasting interest in cars, from their design to the engineering behind them.",
-              Icon: CarFront,
-            },
-          ].map(({ title, detail, Icon }, index) =>
-            title === "Photography" ? (
-              <div key={title} className="photography-card-wrap" data-reveal>
-                <button
-                  type="button"
-                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
-                  aria-expanded={photographyOpen}
-                  aria-controls="photography-gallery"
-                  onClick={() => setPhotographyOpen((open) => !open)}
-                >
-                  <span className="flex items-center justify-between border-b border-border pb-4">
-                    <span className="t-meta text-signal">
-                      0{index + 1} / PERSONAL
-                    </span>
-                    <span className="flex items-center gap-3 text-signal">
-                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                      <ChevronDown
-                        size={16}
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
-                      />
-                    </span>
-                  </span>
-                  <span className="t-title mt-5 block">{title}</span>
-                  <span className="t-body mt-3 block text-muted-foreground">
-                    {detail}
-                  </span>
-                  <span
-                    className="t-meta mt-5 block text-signal"
-                    aria-hidden="true"
-                  >
-                    {photographyOpen
-                      ? "Close photo series"
-                      : "View photo series"}
-                  </span>
-                </button>
-                <div
-                  id="photography-gallery"
-                  className="photography-edit mt-8 border-t border-border pt-6"
-                  role="region"
-                  aria-label="Selected photographs"
-                  hidden={!photographyOpen}
-                >
-                  {photographyOpen && (
-                    <>
-                      <div className="mb-5 flex items-end justify-between gap-4">
-                        <h3 className="t-title">Selected photographs</h3>
-                        <span className="t-meta text-muted-foreground">
-                          12 photographs
-                        </span>
-                      </div>
-                      <div className="photography-grid">
-                        {PHOTOGRAPHS.map((photo) => (
-                          <figure className="photography-frame" key={photo.src}>
-                            <div className="photography-image-frame">
-                              <img
-                                src={`/photography/${photo.src}`}
-                                width={photo.width}
-                                height={photo.height}
-                                alt={photo.alt}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </div>
-                          </figure>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            ) : title === "Music" ? (
-              <article
-                key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
-                data-reveal
-              >
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">
-                    0{index + 1} / PERSONAL
-                  </span>
-                  <Icon
-                    size={19}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                    className="text-signal"
-                  />
-                </div>
-                <h3 className="t-title mt-5">{title}</h3>
-                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
-                <p className="t-meta mt-4 text-muted-foreground">
-                  Trinity College London{" "}
-                  <span className="mx-2 text-signal">/</span>
-                  Grade 4 Electronic Keyboards · 2018
-                </p>
-                <Accordion
-                  type="single"
-                  collapsible
-                  className="mt-5 border-t border-border"
-                >
-                  <AccordionItem
-                    value="trinity-music-certificate"
-                    className="border-0"
-                  >
-                    <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
-                      View Trinity certificate
-                    </AccordionTrigger>
-                    <AccordionContent className="pt-2">
-                      <img
-                        src="/certificates/trinity-grade-4-electronic-keyboards.jpeg"
-                        alt="Trinity College London Grade 4 Electronic Keyboards certificate awarded to B Harisanth Krishna in 2018."
-                        width={928}
-                        height={1280}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full border border-border"
-                      />
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </article>
-            ) : (
-              <article
-                key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
-                data-reveal
-              >
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">
-                    0{index + 1} / PERSONAL
-                  </span>
-                  <Icon
-                    size={19}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                    className="text-signal"
-                  />
-                </div>
-                <h3 className="t-title mt-5">{title}</h3>
-                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
-              </article>
-            ),
-          )}
-        </div>
-      </Section>
       {c.projects.length > 0 && (
-        <Section id="projects" number="08" title="Projects and achievements">
+        <Section id="projects" number="05" title="Projects and achievements">
           {c.projects.map((project, i) => (
             <article
               key={project.id}
@@ -977,12 +685,90 @@ export function Sections() {
           ))}
         </Section>
       )}
-
-      <Section
-        id="achievements"
-        number="09"
-        title={selected === "mgmt" ? "Campus & community" : "A few milestones"}
-      >
+      <Section id="clubs" number="06" title="Club activities">
+        <div className="club-grid grid gap-3 md:grid-cols-2">
+          {c.clubs.map((activity, index) => (
+            <article
+              key={activity.club}
+              className="club-card border border-border bg-surface/40 p-5 sm:p-6"
+              data-reveal
+            >
+              <p className="t-meta text-signal">
+                {String(index + 1).padStart(2, "0")} / {activity.period}
+              </p>
+              <h3 className="t-title mt-5">{activity.role}</h3>
+              <p className="mt-2 text-sm text-signal">{activity.club}</p>
+              <p className="t-body mt-4 text-muted-foreground">
+                {activity.summary}
+              </p>
+              {selected === "mgmt" &&
+                activity.club === "Muthoot Business School Media Club" && (
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="mt-5 border-t border-border"
+                  >
+                    <AccordionItem value="ethnic-day" className="border-0">
+                      <AccordionTrigger className="min-h-12 gap-4 py-3 text-left text-sm hover:no-underline">
+                        Ethnic Day · 2 November 2026
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-3 text-sm leading-relaxed text-muted-foreground">
+                        As part of the PGDM media team, I helped organise an
+                        Ethnic Day with games and entertainment, and covered the
+                        event using my phone.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                )}
+            </article>
+          ))}
+        </div>
+        {selected === "eng" && (
+          <figure
+            className="tarang-feature ksum-feature mt-8 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
+            data-reveal
+          >
+            <div className="ksum-gallery overflow-hidden">
+              <img
+                src={ksumSelfiePhoto}
+                alt="IEDC MITS team on an invited innovation tour at Kerala Startup Mission, Calicut"
+                width={1280}
+                height={960}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={ksumCohortPhoto}
+                alt="Student group at Kerala Startup Mission, Kochi, during a visit connected to IEEE CORE"
+                width={1280}
+                height={848}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
+              <span className="t-meta text-signal">
+                Field note / IEDC MITS · IEEE
+              </span>
+              <div>
+                <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Innovation tours<span className="text-signal">.</span>
+                </h3>
+                <p className="t-body mt-3 text-muted-foreground">
+                  An invited IEDC MITS innovation tour at KSUM Calicut, and a
+                  separate KSUM Kochi visit connected with CORE, organised by
+                  IEEE.
+                </p>
+              </div>
+              <p className="t-meta border-t border-border pt-4 text-muted-foreground">
+                KSUM Calicut <span className="mx-2 text-signal">/</span> KSUM
+                Kochi
+              </p>
+            </figcaption>
+          </figure>
+        )}
+      </Section>
+      <Section id="achievements" number="07" title="Campus Life">
         {selected === "eng" && (
           <figure
             className="tarang-feature yess-feature mb-8 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
@@ -1330,6 +1116,210 @@ export function Sections() {
           ))}
         </div>
       </Section>
+      <Section id="hobbies" number="08" title="Hobbies & interests">
+        <div
+          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
+        >
+          {[
+            {
+              title: "Photography",
+              detail:
+                "Off-center frames, close details and familiar places seen differently.",
+              Icon: Camera,
+            },
+            {
+              title: "Music",
+              detail:
+                "Listening to music is one of my favourite ways to reset and recharge.",
+              Icon: Music2,
+            },
+            {
+              title: "Cars",
+              detail:
+                "I have a lasting interest in cars, from their design to the engineering behind them.",
+              Icon: CarFront,
+            },
+          ].map(({ title, detail, Icon }, index) =>
+            title === "Photography" ? (
+              <div key={title} className="photography-card-wrap" data-reveal>
+                <button
+                  type="button"
+                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
+                  aria-expanded={photographyOpen}
+                  aria-controls="photography-gallery"
+                  onClick={() => setPhotographyOpen((open) => !open)}
+                >
+                  <span className="flex items-center justify-between border-b border-border pb-4">
+                    <span className="t-meta text-signal">
+                      0{index + 1} / PERSONAL
+                    </span>
+                    <span className="flex items-center gap-3 text-signal">
+                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+                      <ChevronDown
+                        size={16}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
+                      />
+                    </span>
+                  </span>
+                  <span className="t-title mt-5 block">{title}</span>
+                  <span className="t-body mt-3 block text-muted-foreground">
+                    {detail}
+                  </span>
+                  <span
+                    className="t-meta mt-5 block text-signal"
+                    aria-hidden="true"
+                  >
+                    {photographyOpen
+                      ? "Close photo series"
+                      : "View photo series"}
+                  </span>
+                </button>
+                <div
+                  id="photography-gallery"
+                  className="photography-edit mt-8 border-t border-border pt-6"
+                  role="region"
+                  aria-label="Selected photographs"
+                  hidden={!photographyOpen}
+                >
+                  {photographyOpen && (
+                    <>
+                      <div className="mb-5 flex items-end justify-between gap-4">
+                        <h3 className="t-title">Selected photographs</h3>
+                        <span className="t-meta text-muted-foreground">
+                          12 photographs
+                        </span>
+                      </div>
+                      <div className="photography-grid">
+                        {PHOTOGRAPHS.map((photo) => (
+                          <figure className="photography-frame" key={photo.src}>
+                            <div className="photography-image-frame">
+                              <img
+                                src={`/photography/${photo.src}`}
+                                width={photo.width}
+                                height={photo.height}
+                                alt={photo.alt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </figure>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : title === "Music" ? (
+              <article
+                key={title}
+                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                data-reveal
+              >
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <span className="t-meta text-signal">
+                    0{index + 1} / PERSONAL
+                  </span>
+                  <Icon
+                    size={19}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="text-signal"
+                  />
+                </div>
+                <h3 className="t-title mt-5">{title}</h3>
+                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
+                <p className="t-meta mt-4 text-muted-foreground">
+                  Trinity College London{" "}
+                  <span className="mx-2 text-signal">/</span>
+                  Grade 4 Electronic Keyboards · 2018
+                </p>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-5 border-t border-border"
+                >
+                  <AccordionItem
+                    value="trinity-music-certificate"
+                    className="border-0"
+                  >
+                    <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
+                      View Trinity certificate
+                    </AccordionTrigger>
+                    <AccordionContent className="pt-2">
+                      <img
+                        src="/certificates/trinity-grade-4-electronic-keyboards.jpeg"
+                        alt="Trinity College London Grade 4 Electronic Keyboards certificate awarded to B Harisanth Krishna in 2018."
+                        width={928}
+                        height={1280}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full border border-border"
+                      />
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </article>
+            ) : (
+              <article
+                key={title}
+                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                data-reveal
+              >
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <span className="t-meta text-signal">
+                    0{index + 1} / PERSONAL
+                  </span>
+                  <Icon
+                    size={19}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="text-signal"
+                  />
+                </div>
+                <h3 className="t-title mt-5">{title}</h3>
+                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
+              </article>
+            ),
+          )}
+        </div>
+      </Section>
+      <Section id="philosophy" number="09" title="My philosophy">
+        <div className="philosophy-layout" data-reveal>
+          <blockquote className="philosophy-quote">
+            <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+              “Munde munde matir bhinna.”
+            </p>
+            <p className="philosophy-translation">
+              In every head, a different mind.
+            </p>
+            <footer className="t-meta mt-5 text-muted-foreground">
+              A phrase I came across at an art exhibit by Jyoti Bhatt
+            </footer>
+          </blockquote>
+          <div className="philosophy-copy t-body text-muted-foreground">
+            <p>
+              I take it to mean more than simply having different opinions. Each
+              of us sees a situation through a different life: our experiences,
+              priorities, hopes, and fears shape what seems right.
+            </p>
+            <p>
+              That difference becomes clearest when a decision has to be made.
+              Every choice carries tradeoffs, and no decision will satisfy
+              everyone. Trying to earn universal approval can make us avoid the
+              responsibility of choosing at all.
+            </p>
+            <p>
+              For me, a good decision begins with listening carefully, being
+              honest about who and what may be affected, and choosing with care.
+              Disagreement is not always proof that a choice was wrong; it is a
+              reason to explain the thinking, stay humble, and remain open to
+              changing course when new understanding calls for it.
+            </p>
+          </div>
+        </div>
+      </Section>
       {selected === "mgmt" && c.careerGoals && (
         <Section id="goals" number="10" title="Career goals">
           <div className="career-goals-grid">
@@ -1660,6 +1650,7 @@ export function Sections() {
           </div>
         </div>
       </Section>
+
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border pb-24 pt-8 lg:pb-8">
         <p className="t-meta text-muted-foreground">
           B Harisanth Krishna / {c.code}
