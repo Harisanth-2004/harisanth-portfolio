@@ -1633,6 +1633,14 @@ export function Sections() {
               >
                 <Phone className="size-4" aria-hidden="true" /> {PERSON.phone}
               </a>
+              <a
+                href={`tel:+91${PERSON.otherPhone}`}
+                className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
+              >
+                <Phone className="size-4" aria-hidden="true" />{" "}
+                {PERSON.otherPhone}
+                <span className="text-muted-foreground">(other)</span>
+              </a>
             </div>
             <p className="t-caption mt-3">{PERSON.location}</p>
             <p className="t-caption mt-2">

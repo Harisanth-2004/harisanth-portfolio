@@ -31,6 +31,7 @@ export const PERSON = {
   location: "Kochi, Kerala, India",
   email: "official.harisanth@gmail.com",
   phone: "+91 9447250868",
+  otherPhone: "8075089069",
   linkedin: "linkedin.com/in/b-harisanth-krishna",
   languages: ["English", "Malayalam", "Hindi"],
 };
@@ -243,7 +244,8 @@ export const CONTENT: Record<Mode, ModeContent> = {
     projects: [
       {
         id: "pmsm-foc-electric-bike",
-        title: "Design and Simulation of a Field-Oriented PMSM Drive for Electric Bike Applications",
+        title:
+          "Design and Simulation of a Field-Oriented PMSM Drive for Electric Bike Applications",
         kind: "B.Tech final-year team project · Apr 2026",
         summary:
           "Designed and simulated a field-oriented-controlled permanent-magnet synchronous motor drive, then evaluated its application in an electric-bike model.",

@@ -756,6 +756,11 @@ main p:not(.t-meta) {
   text-justify: inter-word;
 }
 
+.hobbies-grid .t-body {
+  text-align: left;
+  text-justify: auto;
+}
+
 /* Type scale and layout adjustments for the editorial cover. */
 .hero-name {
   font-size: clamp(4rem, 9vw, 9rem);
