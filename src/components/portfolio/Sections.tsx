@@ -438,6 +438,18 @@ export function Sections() {
             </article>
           ))}
         </div>
+        <article
+          className="mt-5 flex flex-wrap items-center gap-4 border border-signal/40 bg-signal/5 px-5 py-5 sm:px-6"
+          data-reveal
+        >
+          <span className="grid size-11 shrink-0 place-items-center border border-signal/40 text-signal">
+            <Award size={20} strokeWidth={1.7} aria-hidden="true" />
+          </span>
+          <div>
+            <p className="t-meta text-signal">Academic distinction / NTSE</p>
+            <h3 className="t-title mt-1">NTSE Scholarship Holder</h3>
+          </div>
+        </article>
       </Section>
       <Section
         id="experience"

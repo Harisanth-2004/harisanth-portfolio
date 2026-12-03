@@ -267,11 +267,6 @@ export const CONTENT: Record<Mode, ModeContent> = {
     ],
     certifications: [
       {
-        name: "NTSE Scholarship",
-        issuer: "National Council of Educational Research and Training (NCERT)",
-        note: "Academic scholarship",
-      },
-      {
         name: "Linguaskill",
         issuer: "Cambridge English Assessment",
         issued: "Jul 2023",
