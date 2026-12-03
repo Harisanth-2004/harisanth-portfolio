@@ -81,8 +81,8 @@ function InitialLoader() {
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <path d="m7.5 3.5 4.5 3 4.5-3 4 2.7-1.8 5.1-2-1.2V21H7.8V10.1l-2 1.2L4 6.2l3.5-2.7Z" />
-            <path d="m7.5 3.5 2.4 5.2m6.6-5.2-2.4 5.2M9.9 8.7h4.2M12 8.7l-1.4 3.2 1.4 1.6 1.4-1.6L12 8.7Z" />
+            <path d="m8.5 3.5 3.5 2 3.5-2 1.2 4.2-4.7 3-4.7-3 1.2-4.2Z" />
+            <path d="m10.2 9.6 1.8 1.1 1.8-1.1 2.7 10.7-4.5 2.3-4.5-2.3 2.7-10.7Z" />
           </svg>
         </div>
         <p className="initial-loader-label">manager in making</p>
@@ -110,4 +110,3 @@ export default function App() {
     </PortfolioProvider>
   );
 }
-
