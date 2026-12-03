@@ -1637,7 +1637,7 @@ export function Sections() {
                 href={`tel:+91${PERSON.otherPhone}`}
                 className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
               >
-                <Phone className="size-4" aria-hidden="true" />{" "}
+                <Phone className="size-4" aria-hidden="true" /> +91{" "}
                 {PERSON.otherPhone}
                 <span className="text-muted-foreground">(other)</span>
               </a>
