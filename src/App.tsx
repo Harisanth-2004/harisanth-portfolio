@@ -76,14 +76,14 @@ function InitialLoader() {
             className="initial-loader-icon"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
+            stroke="var(--foreground)"
+            strokeWidth="1.35"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            <path d="m8 3 4 3 4-3 4 4-3 4-1 10H8L7 11 4 7l4-4Z" />
-            <path d="m8 3 2 6 2-3 2 3 2-6" />
-            <path d="m12 6-2 3 1 3-1 7 2 2 2-2-1-7 1-3-2-3Z" />
+            <path d="m6.2 3.5 5.8 4.1 5.8-4.1 3.1 2.6-4.6 5.2-4.3-3-4.3 3-4.6-5.2 3.1-2.6Z" />
+            <path d="m10.5 7.2 1.5-1.1 1.5 1.1-.5 2.4-1 1-1-1-.5-2.4Z" fill="var(--signal)" />
+            <path d="m10.8 10.4h2.4l1.5 9.1-2.7 2-2.7-2 1.5-9.1Z" fill="var(--signal)" />
           </svg>
         </div>
         <p className="initial-loader-label">manager in making</p>
