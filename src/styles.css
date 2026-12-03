@@ -714,12 +714,16 @@ html.dark[data-mode="mgmt"] {
     font-size: 1.125rem;
   }
 
-  .portfolio-content .t-body {
+  .t-body {
     font-size: 1.125rem;
   }
 
-  .portfolio-content .t-meta {
+  .t-meta {
     font-size: 0.8125rem;
+  }
+
+  .portfolio-hero .t-lede {
+    font-size: 1.475rem;
   }
 
   .portfolio-content .text-sm {
