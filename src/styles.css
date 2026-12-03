@@ -466,6 +466,23 @@ html.dark[data-mode="mgmt"] {
 .hobby-card {
   min-height: 12rem;
 }
+.music-certificate summary {
+  list-style: none;
+}
+.music-certificate summary::-webkit-details-marker {
+  display: none;
+}
+.music-certificate[open] summary {
+  margin-bottom: 1rem;
+}
+.music-certificate img {
+  display: block;
+  width: 100%;
+  max-height: min(72svh, 58rem);
+  border: 1px solid var(--border);
+  object-fit: contain;
+  object-position: top center;
+}
 .photography-card-wrap {
   min-width: 0;
 }

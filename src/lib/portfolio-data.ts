@@ -323,6 +323,13 @@ export const CONTENT: Record<Mode, ModeContent> = {
         note: "One-day boot camp · Oracle APEX development",
         image: "/certificates/oracle-apex-boot-camp.jpg",
       },
+      {
+        name: "National Service Scheme Volunteer Certificate",
+        issuer: "APJ Abdul Kalam Technological University · MITS",
+        issued: "Mar 2026",
+        note: "Two years of regular activities and a special camping programme",
+        image: "/certificates/nss-volunteer-certificate.jpeg",
+      },
     ],
     achievements: [
       {
@@ -494,6 +501,13 @@ export const CONTENT: Record<Mode, ModeContent> = {
         note: "Course completion.",
         image: "/certificates/power-bi-beginners.jpg",
       },
+      {
+        name: "Critical Thinking in the AI Era",
+        issuer: "HP LIFE · HP Foundation",
+        issued: "Nov 2026",
+        note: "Online course completion",
+        image: "/certificates/hp-life-critical-thinking-ai-era.png",
+      },
     ],
     achievements: [
       {
@@ -529,3 +543,4 @@ export const COMPETITORS = [
   "Kerala Bank",
   "Muthoot FinCorp",
 ];
+
