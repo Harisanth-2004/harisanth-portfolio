@@ -8,7 +8,6 @@ import {
   Camera,
   CarFront,
   ChevronDown,
-  Cpu,
   Eye,
   EyeOff,
   FileText,
@@ -97,7 +96,6 @@ const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
   clubs: UsersRound,
   hobbies: Camera,
   projects: FolderOpen,
-  skills: Lightbulb,
   certifications: Award,
   achievements: Trophy,
   contact: Mail,
@@ -105,8 +103,6 @@ const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
 
 function contentsIcon(id: SectionId, selected: Mode): LucideIcon {
   if (id === "projects" && selected === "mgmt") return Megaphone;
-  if (id === "skills" && selected === "eng") return Cpu;
-  if (id === "skills" && selected === "mgmt") return Target;
   return CONTENT_ICONS[id];
 }
 
@@ -179,6 +175,25 @@ function Section({
       </div>
       {children}
     </section>
+  );
+}
+
+function SkillEvidence({ skills }: { skills?: string[] }) {
+  if (!skills?.length) return null;
+  return (
+    <div className="mt-6 border-t border-border pt-4">
+      <p className="t-meta mb-3 text-signal">Skills in practice</p>
+      <ul className="flex flex-wrap gap-2">
+        {skills.map((skill) => (
+          <li
+            key={skill}
+            className="border border-border px-2.5 py-1.5 text-xs leading-relaxed text-muted-foreground"
+          >
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -255,28 +270,21 @@ export function Sections() {
     ["01", "Introduction", "about"],
     ["02", "My philosophy", "philosophy"],
     ["03", "Educational Background", "education"],
-    ["04", "Skills", "skills"],
-    ["05", "Projects and achievements", "projects"],
+    ["04", "Experience", "experience"],
+    ["05", "Club activities", "clubs"],
+    ["06", "Hobbies & interests", "hobbies"],
+    ["07", "Projects and achievements", "projects"],
+    ["08", "Certifications", "certifications"],
+    ["09", selected === "mgmt" ? "Campus life" : "Achievements", "achievements"],
   ];
   if (selected === "mgmt") {
     contentLinks.push(
-      ["06", "Career Goals", "goals"],
-      ["07", "Personal Reflections", "reflections"],
-      ["08", "Future Development Plan", "development"],
+      ["10", "Career Goals", "goals"],
+      ["11", "Personal Reflections", "reflections"],
+      ["12", "Future Development Plan", "development"],
     );
-  } else {
-    contentLinks.push(["06", "Achievements", "achievements"]);
   }
-  contentLinks.push(
-    [selected === "mgmt" ? "09" : "07", "Experience", "experience"],
-    [selected === "mgmt" ? "10" : "08", "Club activities", "clubs"],
-    [selected === "mgmt" ? "11" : "09", "Hobbies & interests", "hobbies"],
-    [selected === "mgmt" ? "12" : "10", "Certifications", "certifications"],
-    ...(selected === "mgmt"
-      ? [["13", "Campus life", "achievements"] as [string, string, SectionId]]
-      : []),
-    [selected === "mgmt" ? "14" : "11", "Contact", "contact"],
-  );
+  contentLinks.push([selected === "mgmt" ? "13" : "10", "Contact", "contact"]);
 
   return (
     <div ref={root} className="portfolio-content">
@@ -466,6 +474,7 @@ export function Sections() {
                     </li>
                   ))}
                 </ul>
+                <SkillEvidence skills={item.skills} />
               </ExperienceDetails>
             </AccordionItem>
           ))}
@@ -476,239 +485,7 @@ export function Sections() {
           {c.clubs.map((activity, index) => (
             <article
               key={activity.club}
-              className="club-card border border-border bg-surface/40 p-5 sm:p-6"
-              data-reveal
-            >
-              <p className="t-meta text-signal">
-                {String(index + 1).padStart(2, "0")} / {activity.period}
-              </p>
-              <h3 className="t-title mt-5">{activity.role}</h3>
-              <p className="mt-2 text-sm text-signal">{activity.club}</p>
-              <p className="t-body mt-4 text-muted-foreground">
-                {activity.summary}
-              </p>
-            </article>
-          ))}
-        </div>
-        {selected === "eng" && (
-          <figure
-            className="tarang-feature ksum-feature mt-8 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
-            data-reveal
-          >
-            <div className="ksum-gallery overflow-hidden">
-              <img
-                src={ksumSelfiePhoto}
-                alt="IEDC MITS team on an invited innovation tour at Kerala Startup Mission, Calicut"
-                width={1280}
-                height={960}
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                src={ksumCohortPhoto}
-                alt="Student group at Kerala Startup Mission, Kochi, during a visit connected to IEEE CORE"
-                width={1280}
-                height={848}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
-              <span className="t-meta text-signal">
-                Field note / IEDC MITS Â· IEEE
-              </span>
-              <div>
-                <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Innovation tours<span className="text-signal">.</span>
-                </h3>
-                <p className="t-body mt-3 text-muted-foreground">
-                  An invited IEDC MITS innovation tour at KSUM Calicut, and a
-                  separate KSUM Kochi visit connected with CORE, organised by
-                  IEEE.
-                </p>
-              </div>
-              <p className="t-meta border-t border-border pt-4 text-muted-foreground">
-                KSUM Calicut <span className="mx-2 text-signal">/</span> KSUM
-                Kochi
-              </p>
-            </figcaption>
-          </figure>
-        )}
-      </Section>
-      <Section id="hobbies" number="06" title="Hobbies & interests">
-        <div
-          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
-        >
-          {[
-            {
-              title: "Photography",
-              detail: "Off-center frames, close details and familiar places seen differently.",
-              Icon: Camera,
-            },
-            {
-              title: "Music",
-              detail: "Listening to music is one of my favourite ways to reset and recharge.",
-              Icon: Music2,
-            },
-            {
-              title: "Cars",
-              detail: "I have a lasting interest in cars, from their design to the engineering behind them.",
-              Icon: CarFront,
-            },
-          ].map(({ title, detail, Icon }, index) => (
-            title === "Photography" ? (
-              <div
-                key={title}
-                className="photography-card-wrap"
-                data-reveal
-              >
-                <button
-                  type="button"
-                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
-                  aria-expanded={photographyOpen}
-                  aria-controls="photography-gallery"
-                  onClick={() => setPhotographyOpen((open) => !open)}
-                >
-                  <span className="flex items-center justify-between border-b border-border pb-4">
-                    <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                    <span className="flex items-center gap-3 text-signal">
-                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                      <ChevronDown
-                        size={16}
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
-                      />
-                    </span>
-                  </span>
-                  <span className="t-title mt-5 block">{title}</span>
-                  <span className="t-body mt-3 block text-muted-foreground">{detail}</span>
-                  <span className="t-meta mt-5 block text-signal" aria-hidden="true">
-                    {photographyOpen ? "Close photo series" : "View photo series"}
-                  </span>
-                </button>
-                <div
-                  id="photography-gallery"
-                  className="photography-edit mt-8 border-t border-border pt-6"
-                  role="region"
-                  aria-label="Selected photographs"
-                  hidden={!photographyOpen}
-                >
-                  {photographyOpen && (
-                    <>
-                      <div className="mb-5 flex items-end justify-between gap-4">
-                        <h3 className="t-title">Selected photographs</h3>
-                        <span className="t-meta text-muted-foreground">12 photographs</span>
-                      </div>
-                      <div className="photography-grid">
-                        {PHOTOGRAPHS.map((photo) => (
-                          <figure className="photography-frame" key={photo.src}>
-                            <div className="photography-image-frame">
-                              <img
-                                src={`/photography/${photo.src}`}
-                                width={photo.width}
-                                height={photo.height}
-                                alt={photo.alt}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </div>
-                          </figure>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            ) : title === "Music" ? (
-              <article
-                key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
-                data-reveal
-              >
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
-                </div>
-                <h3 className="t-title mt-5">{title}</h3>
-                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
-                <p className="t-meta mt-4 text-muted-foreground">
-                  Trinity College London <span className="mx-2 text-signal">/</span>
-                  Grade 4 Electronic Keyboards Â· 2018
-                </p>
-              </article>
-            ) : (
-              <article
-                key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
-                data-reveal
-              >
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
-                </div>
-                <h3 className="t-title mt-5">{title}</h3>
-                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
-              </article>
-            )
-          ))}
-        </div>
-      </Section>
-      {c.projects.length > 0 && (
-        <Section id="projects" number="07" title="Projects and achievements">
-          {c.projects.map((project, i) => (
-            <article
-              key={project.id}
-              className="project-row grid gap-8 border border-border bg-surface/40 p-5 sm:p-7 md:grid-cols-[1fr_1.3fr]"
-              data-reveal
-            >
-              <div>
-                <p className="t-meta mb-6 text-signal">
-                  P / {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="t-title max-w-[26ch]">{project.title}</h3>
-                <p className="t-meta mt-4 text-muted-foreground">
-                  {project.kind}
-                </p>
-                {project.report ? (
-                  <div className="mt-6">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      aria-expanded={openReports[selected].includes(project.id)}
-                      aria-controls={`project-report-${project.id}`}
-                      onClick={() =>
-                        setOpenReports((previous) => ({
-                          ...previous,
-                          [selected]: previous[selected].includes(project.id)
-                            ? previous[selected].filter(
-                                (id) => id !== project.id,
-                              )
-                            : [...previous[selected], project.id],
-                        }))
-                      }
-                      className="min-h-11 rounded-none"
-                    >
-                      <FileText size={15} aria-hidden="true" />
-                      {openReports[selected].includes(project.id)
-                        ? "Hide report"
-                        : "View report"}
-                    </Button>
-                    {openReports[selected].includes(project.id) && (
-                      <div
-                        id={`project-report-${project.id}`}
-                        className="project-report-panel mt-5"
-                      >
-                        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                          <span className="t-meta text-muted-foreground">
-                            Project report Â· 84 pages
-                          </span>
-                          <a
-                            href={project.report}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="link-u inline-flex min-h-11 items-center gap-1 text-sm"
-                          >
+              className="club-card bordmùã«h‘éì¶»§q«^t                      >
                             Open in a new tab
                             <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
@@ -749,37 +526,13 @@ export function Sections() {
                     ))}
                   </ol>
                 )}
+                <SkillEvidence skills={project.skills} />
               </div>
             </article>
           ))}
         </Section>
       )}
-      <Section id="skills" number="08" title="Skills">
-        <div className="grid gap-x-12 md:grid-cols-2">
-          {c.skills.map((group, i) => (
-            <article
-              key={group.group}
-              className="border-t border-border py-8"
-              data-reveal
-            >
-              <p className="t-meta mb-5 text-signal">
-                {String(i + 1).padStart(2, "0")} / {group.group}
-              </p>
-              <ul className="space-y-2">
-                {group.items.map((skill) => (
-                  <li
-                    key={skill}
-                    className="font-display text-xl leading-relaxed"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </Section>
-      <Section id="certifications" number="09" title="Certifications">
+      <Section id="certifications" number="08" title="Certifications">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="t-meta text-muted-foreground">
             {c.code} / {String(c.certifications.length).padStart(2, "0")}{" "}
@@ -862,7 +615,7 @@ export function Sections() {
       </Section>
       <Section
         id="achievements"
-        number="10"
+        number="09"
         title={selected === "mgmt" ? "Campus & community" : "A few milestones"}
       >
         {selected === "eng" && (
@@ -932,10 +685,10 @@ export function Sections() {
               />
             </div>
             <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
-              <span className="t-meta text-signal">Field note / PGDM</span>
+              <span className="t-meta text-signal">Field note / PGDM / 2026</span>
               <div>
                 <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Tarang<span className="text-signal">.</span>
+                  Tarang <span className="text-signal">2026.</span>
                 </h3>
                 <p className="t-body mt-3 text-muted-foreground">
                   Participated in Tarangâ€™s Best Management Team category.
@@ -1004,7 +757,7 @@ export function Sections() {
               </div>
               <figcaption className="tarang-caption flex flex-col justify-between gap-8 p-5 sm:p-7 lg:p-8">
                 <span className="t-meta text-signal">
-                  Muthoot Business School / Season 11
+                  Muthoot Business School / Season 11 / 2026â€“27
                 </span>
                 <div>
                   <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -1023,8 +776,8 @@ export function Sections() {
                   </p>
                 </div>
                 <p className="t-meta border-t border-border pt-4 text-muted-foreground">
-                  Kerala Edition 2026â€“27 <span className="mx-2 text-signal">/</span>
-                  Intercollegiate debate
+                  Kerala Edition <span className="text-foreground">2026â€“27</span>
+                  <span className="mx-2 text-signal">/</span> Intercollegiate debate
                 </p>
               </figcaption>
             </figure>
@@ -1130,7 +883,7 @@ export function Sections() {
         </div>
       </Section>
       {selected === "mgmt" && c.careerGoals && (
-        <Section id="goals" number="11" title="Career goals">
+        <Section id="goals" number="10" title="Career goals">
           <div className="career-goals-grid">
             <article className="career-goal-panel" data-reveal>
               <header className="career-goal-heading">
@@ -1176,7 +929,7 @@ export function Sections() {
       {selected === "mgmt" && internshipReflection?.reflection && (
         <Section
           id="reflections"
-          number="12"
+          number="11"
           title="Personal Reflections"
         >
           <div className="internship-reflection" data-reveal>
@@ -1266,7 +1019,7 @@ export function Sections() {
       {selected === "mgmt" && c.futureDevelopment && (
         <Section
           id="development"
-          number="13"
+          number="12"
           title="Future Development Plan"
         >
           <p className="t-body mb-7 max-w-[66ch] text-muted-foreground">
@@ -1288,7 +1041,7 @@ export function Sections() {
       )}
       <Section
         id="contact"
-        number={selected === "mgmt" ? "14" : "11"}
+        number={selected === "mgmt" ? "13" : "10"}
         title="Letâ€™s connect"
       >
         <div data-reveal>
@@ -1320,6 +1073,9 @@ export function Sections() {
               </a>
             </div>
             <p className="t-caption mt-3">{PERSON.location}</p>
+            <p className="t-caption mt-2">
+              Languages: {PERSON.languages.join(" Â· ")}
+            </p>
           </div>
         </div>
       </Section>
@@ -1338,4 +1094,3 @@ export function Sections() {
     </div>
   );
 }
-

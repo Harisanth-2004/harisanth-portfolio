@@ -6,7 +6,6 @@ import {
   CalendarDays,
   Camera,
   ChevronDown,
-  Cpu,
   FolderOpen,
   GraduationCap,
   Lightbulb,
@@ -15,7 +14,6 @@ import {
   Moon,
   Quote,
   Sun,
-  Target,
   TrendingUp,
   Trophy,
   UserRound,
@@ -44,7 +42,6 @@ const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   clubs: UsersRound,
   hobbies: Camera,
   projects: FolderOpen,
-  skills: Lightbulb,
   certifications: Award,
   achievements: Trophy,
   contact: Mail,
@@ -61,7 +58,6 @@ const DESKTOP_SECTION_LABELS: Record<SectionId, string> = {
   clubs: "Clubs",
   hobbies: "Hobbies",
   projects: "Projects",
-  skills: "Skills",
   certifications: "Credentials",
   achievements: "Achievements",
   contact: "Contact",
@@ -69,8 +65,6 @@ const DESKTOP_SECTION_LABELS: Record<SectionId, string> = {
 
 function sectionIcon(id: SectionId, mode: Mode | "neutral"): LucideIcon {
   if (id === "projects" && mode === "mgmt") return Megaphone;
-  if (id === "skills" && mode === "eng") return Cpu;
-  if (id === "skills" && mode === "mgmt") return Target;
   return SECTION_ICONS[id];
 }
 

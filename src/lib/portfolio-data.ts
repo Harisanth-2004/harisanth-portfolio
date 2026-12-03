@@ -13,7 +13,6 @@ export const SECTIONS = [
   { id: "clubs", label: "Club activities" },
   { id: "hobbies", label: "Hobbies & interests" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
   { id: "achievements", label: "Achievements" },
   { id: "goals", label: "Career goals" },
@@ -90,6 +89,7 @@ export type Experience = {
   summary: string;
   location?: string;
   details: string[];
+  skills?: string[];
   reflection?: Reflection;
   reflectionPhoto?: string;
   placeholder?: boolean;
@@ -119,10 +119,6 @@ export type ClubActivity = {
   period: string;
   summary: string;
 };
-export type SkillGroup = {
-  group: string;
-  items: string[];
-};
 export type Cert = {
   name: string;
   issuer: string;
@@ -145,6 +141,7 @@ export type Project = {
   kind: string;
   summary: string;
   points: string[];
+  skills?: string[];
   placeholder?: boolean;
   status?: string;
   report?: string;
@@ -164,7 +161,6 @@ export type ModeContent = {
   experience: Experience[];
   clubs: ClubActivity[];
   projects: Project[];
-  skills: SkillGroup[];
   certifications: Cert[];
   achievements: Achievement[];
   careerGoals?: CareerGoals;
@@ -197,6 +193,13 @@ export const CONTENT: Record<Mode, ModeContent> = {
           "KSEB — Exposure to electricity distribution, SCADA, substations and reading single-line diagrams.",
           "KEL, Mamala — Transformer manufacturing, quality checks, and ceramic and oil insulation.",
           "Cochin Shipyard Ltd — Ship repair, bilge pumps, dry docks, power substations and shipbuilding, with research exposure to solar boats and Water Metro initiatives.",
+        ],
+        skills: [
+          "High-voltage systems & protection",
+          "Power distribution",
+          "SCADA & single-line diagrams",
+          "Transformer quality checks",
+          "Electrical safety",
         ],
       },
     ],
@@ -249,29 +252,14 @@ export const CONTENT: Record<Mode, ModeContent> = {
           "Analysed vehicle dynamics across the chassis, braking, suspension and steering systems.",
           "Applied ANSYS structural analysis to assess the retrofitted chassis and suspension components.",
         ],
-        report: "/projects/pmsm-field-oriented-control-report.pdf",
-      },
-    ],
-    skills: [
-      {
-        group: "Event & technical coordination",
-        items: [
-          "Technical team leadership",
-          "Event coordination",
-          "Programme delivery",
+        skills: [
+          "PMSM drive simulation",
+          "Field-oriented control",
+          "EV powertrain modeling",
+          "Vehicle dynamics",
+          "ANSYS structural analysis",
         ],
-      },
-      {
-        group: "Budget & supplier coordination",
-        items: ["Budget tracking", "Procurement coordination", "Supplier payments"],
-      },
-      {
-        group: "Visual communication",
-        items: ["Design team coordination", "Digital communication assets"],
-      },
-      {
-        group: "Languages",
-        items: PERSON.languages,
+        report: "/projects/pmsm-field-oriented-control-report.pdf",
       },
     ],
     certifications: [
@@ -391,6 +379,12 @@ export const CONTENT: Record<Mode, ModeContent> = {
           "I mapped the choice to the customer’s situation: selling can fit a permanent cash need or an uncertain repayment path; a loan can fit a temporary gap when repayment is reliable and retaining the gold matters.",
           "For an illustrative comparison, my report used a loan amount of up to 75% of market value and an assumed sale offer of 92%. These are scenario inputs, not guaranteed market quotes; actual offers depend on lender terms, gold quality and buyer valuation.",
         ],
+        skills: [
+          "Advertisement analysis",
+          "Competitor comparison",
+          "Customer needs mapping",
+          "Value proposition analysis",
+        ],
       },
       {
         id: "muthoot",
@@ -405,6 +399,12 @@ export const CONTENT: Record<Mode, ModeContent> = {
           "Project: A Study on Strategic Marketing, Competitive Analysis, Customer Profiling and Brand Communication in the NBFC Sector.",
           "Analysed social media activities of direct NBFC competitors, including Manappuram, IIFL, Kerala Bank and Muthoot FinCorp.",
           "Examined YouTube engagement, content tone and international NBFC advertisements.",
+        ],
+        skills: [
+          "Competitor analysis",
+          "Customer profiling",
+          "Social media engagement analysis",
+          "Brand communication",
         ],
         reflectionPhoto: "/images/muthoot-internship-presentation.jpeg",
         reflection: {
@@ -450,32 +450,12 @@ export const CONTENT: Record<Mode, ModeContent> = {
           "The form covered age, occupation, reasons for taking a gold loan, prior NBFC relationships and other profile details.",
           "Built hands-on experience in field coordination and survey administration. Customer-level data are confidential; no standalone analysis or findings are claimed.",
         ],
-      },
-    ],
-    skills: [
-      {
-        group: "Customer research & fieldwork",
-        items: [
-          "Customer-profile survey administration",
-          "Branch-level field coordination",
-          "Competitor research",
+        skills: [
+          "Primary field research",
+          "Survey administration",
+          "Branch-level coordination",
+          "Customer profiling",
         ],
-      },
-      {
-        group: "Marketing & communication",
-        items: [
-          "Brand communication exposure",
-          "Digital outreach",
-          "Presentation and concise messaging",
-        ],
-      },
-      {
-        group: "Event and stakeholder coordination",
-        items: ["Sponsorship coordination", "Stakeholder communication", "Event marketing"],
-      },
-      {
-        group: "Languages",
-        items: PERSON.languages,
       },
     ],
     certifications: [
@@ -543,4 +523,3 @@ export const COMPETITORS = [
   "Kerala Bank",
   "Muthoot FinCorp",
 ];
-
