@@ -751,6 +751,11 @@ html.dark[data-mode="mgmt"] {
   }
 }
 
+main p:not(.t-meta) {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 /* Type scale and layout adjustments for the editorial cover. */
 .hero-name {
   font-size: clamp(4rem, 9vw, 9rem);
