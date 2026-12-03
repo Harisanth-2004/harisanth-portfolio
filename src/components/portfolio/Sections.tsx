@@ -459,10 +459,9 @@ export function Sections() {
                 About the NTSE scholarship
               </AccordionTrigger>
               <AccordionContent className="max-w-[72ch] pb-4 text-sm leading-relaxed text-muted-foreground">
-                The National Talent Search Examination scholarship recognized
-                academic merit among school students through a national-level
-                talent search. I’m proud to have been selected as a scholarship
-                holder.
+                The NTSE selection process had two stages: a state-level
+                examination followed by a national-level examination. I cleared
+                both stages to qualify for the scholarship.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
