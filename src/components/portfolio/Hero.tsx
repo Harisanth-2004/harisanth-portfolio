@@ -303,9 +303,15 @@ export function Hero() {
             data-stagger
             className="hero-cta-group mt-8 flex flex-wrap gap-3"
           >
-            <HeroCta onClick={() => scrollToSection("about")} primary>
-              Read profile
-            </HeroCta>
+            <a
+              href={`https://${PERSON.linkedin}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-stagger
+              className="relative inline-flex min-h-11 items-center overflow-hidden border border-foreground bg-foreground px-5 text-sm font-medium text-background transition-[color,background-color,transform] duration-500 hover:border-signal hover:bg-signal active:scale-[0.98]"
+            >
+              LinkedIn profile ↗
+            </a>
             <HeroCta onClick={() => setMode("eng")}>
               <span className="hero-cta-full">← Switch to B.Tech</span>
               <span className="hero-cta-short">← B.Tech</span>

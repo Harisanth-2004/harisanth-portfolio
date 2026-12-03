@@ -449,6 +449,23 @@ export function Sections() {
             <p className="t-meta text-signal">Academic distinction / NTSE</p>
             <h3 className="t-title mt-1">NTSE Scholarship Holder</h3>
           </div>
+          <Accordion
+            type="single"
+            collapsible
+            className="basis-full border-t border-signal/20"
+          >
+            <AccordionItem value="ntse-scholarship" className="border-0">
+              <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
+                About the NTSE scholarship
+              </AccordionTrigger>
+              <AccordionContent className="max-w-[72ch] pb-4 text-sm leading-relaxed text-muted-foreground">
+                The National Talent Search Examination scholarship recognized
+                academic merit among school students through a national-level
+                talent search. I’m proud to have been selected as a scholarship
+                holder.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </article>
       </Section>
       <Section
