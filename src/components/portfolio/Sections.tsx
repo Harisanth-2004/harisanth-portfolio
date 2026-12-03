@@ -1451,6 +1451,84 @@ export function Sections() {
             collapsible
             className="leadership-reflection-panel mt-4 border border-border bg-surface/40"
           >
+            <AccordionItem
+              value="financial-accounting-reflection"
+              className="border-0"
+            >
+              <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
+                <span className="t-title">
+                  Financial Accounting: Reflective Writing
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="space-y-4 border-t border-border px-5 pb-6 pt-5 text-sm leading-relaxed text-muted-foreground sm:px-7">
+                <p>
+                  When we started Financial Accounting, I expected a very
+                  mathematics-heavy subject, full of complicated calculations
+                  and numerical problems. Prof. Rahul instead introduced the
+                  fundamentals through practical examples we could relate to,
+                  and since I come from a non-commerce background, almost
+                  everything was new and I had to approach the subject with a
+                  completely different mindset. So far we have covered the
+                  principles and nature of accounting, assets, liabilities,
+                  expenses and revenue, then journal entries, ledgers and
+                  depreciation.
+                </p>
+                <p>
+                  My first reaction was confusion, mostly because my idea of
+                  debit and credit came from bank SMS notifications showing
+                  money going out or coming in, and accounting uses those words
+                  in a much broader way. Journal entries were where I struggled
+                  the most, since deciding which account to debit and which to
+                  credit felt overwhelming with so many rules and account names.
+                  Ledgers felt comparatively easier, because I could see how
+                  individual transactions get sorted into their respective
+                  accounts. Depreciation was the one I found easiest, mainly
+                  because of the examples discussed in class.
+                </p>
+                <p>
+                  Looking at accounting through my engineering background made
+                  it feel like a different kind of learning, because I am used
+                  to problems with a calculation and a fixed answer, and here
+                  the work is in interpreting a transaction and deciding how it
+                  should be treated. It also changed how I look at ordinary
+                  business situations. An increase in sales is usually seen as a
+                  good sign, but our classroom discussions showed that more
+                  business activity also brings obligations and expectations
+                  with it, meaning a number that looks positive at first glance
+                  can carry a different meaning from an accounting point of
+                  view. I had never looked at business this way before.
+                </p>
+                <p>
+                  I think I struggled with journal entries because my difficulty
+                  was never really with the idea. Depreciation clicked because
+                  the examples gave me something to picture, like a car losing
+                  value normally versus deteriorating faster when it is exposed
+                  to coastal conditions. Earlier I saw depreciation as an asset
+                  simply losing value over time, and now I understand that the
+                  conditions in which an asset is used and maintained affect
+                  both its value and its useful life. Both experiences point to
+                  the same thing, that I learn best when a concept is tied to a
+                  real situation, and that is the gap I need to close for
+                  journal entries.
+                </p>
+                <p>
+                  Going forward, I need to spend more time practising journal
+                  entries, especially identifying the correct account names and
+                  understanding how each one is treated the ones done in class,
+                  so that applying the rules becomes consistent. I have not
+                  mastered every concept yet, but I entered the classroom
+                  expecting mathematics and I am now understanding accounting as
+                  interpreting transactions and applying the right logic, and my
+                  understanding is improving with every class.
+                </p>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+          <Accordion
+            type="single"
+            collapsible
+            className="leadership-reflection-panel mt-4 border border-border bg-surface/40"
+          >
             <AccordionItem value="cbt-presentations" className="border-0">
               <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
                 <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
