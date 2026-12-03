@@ -636,20 +636,6 @@ export function Sections() {
                   Trinity College London <span className="mx-2 text-signal">/</span>
                   Grade 4 Electronic Keyboards · 2018
                 </p>
-                <details className="music-certificate mt-5 border-t border-border pt-4">
-                  <summary className="t-meta cursor-pointer text-signal">
-                    View certificate
-                  </summary>
-                  <img
-                    className="mt-4"
-                    src="/certificates/trinity-grade-4-electronic-keyboards.jpeg"
-                    alt="Trinity College London Grade 4 Electronic Keyboards certificate, issued in December 2018"
-                    width={916}
-                    height={1280}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </details>
               </article>
             ) : (
               <article
