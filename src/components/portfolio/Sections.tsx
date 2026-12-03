@@ -645,6 +645,28 @@ export function Sections() {
                   Trinity College London <span className="mx-2 text-signal">/</span>
                   Grade 4 Electronic Keyboards · 2018
                 </p>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-5 border-t border-border"
+                >
+                  <AccordionItem value="trinity-music-certificate" className="border-0">
+                    <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
+                      View Trinity certificate
+                    </AccordionTrigger>
+                    <AccordionContent className="pt-2">
+                      <img
+                        src="/certificates/trinity-grade-4-electronic-keyboards.jpeg"
+                        alt="Trinity College London Grade 4 Electronic Keyboards certificate awarded to B Harisanth Krishna in 2018."
+                        width={928}
+                        height={1280}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-auto w-full border border-border"
+                      />
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </article>
             ) : (
               <article
