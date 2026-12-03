@@ -253,7 +253,7 @@ export function Navigator() {
               <span>{String(index + 1).padStart(2, "0")}</span>
               <span className="desktop-index-label">
                 {section.id === "achievements" && mode === "mgmt"
-                  ? "Campus life"
+                  ? "Campus Life"
                   : DESKTOP_SECTION_LABELS[section.id]}
               </span>
             </Button>
