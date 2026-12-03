@@ -394,44 +394,9 @@ html.dark[data-mode="mgmt"] {
   align-items: flex-start;
   gap: 1rem;
 }
-.education-stack {
+.education-list {
   display: grid;
-  padding-bottom: 4rem;
-}
-.education-stack-stage {
-  position: relative;
-  min-height: 72vh;
-  margin-bottom: -24vh;
-}
-.education-stack-stage:last-child {
-  margin-bottom: 0;
-}
-.education-stack-card {
-  position: sticky;
-  top: calc(4.75rem + var(--stack-offset));
-  z-index: var(--stack-index);
-  box-shadow: 0 16px 28px -28px
-    color-mix(in oklab, var(--foreground) 75%, transparent);
-}
-.education-stack-card[data-stack-index="0"] {
-  --stack-index: 1;
-  --stack-offset: 0rem;
-}
-.education-stack-card[data-stack-index="1"] {
-  --stack-index: 2;
-  --stack-offset: 0.8rem;
-}
-.education-stack-card[data-stack-index="2"] {
-  --stack-index: 3;
-  --stack-offset: 1.6rem;
-}
-@media (max-width: 767px) {
-  .education-stack-card[data-stack-index="1"] {
-    --stack-offset: 1.25rem;
-  }
-  .education-stack-card[data-stack-index="2"] {
-    --stack-offset: 2.5rem;
-  }
+  gap: 1rem;
 }
 .institution-mark {
   position: relative;
@@ -1691,20 +1656,6 @@ html.dark[data-mode="mgmt"] {
   }
   .initial-loader-fill {
     transform: scaleX(1);
-  }
-  .education-stack-card {
-    position: static;
-    top: auto;
-    z-index: auto;
-    box-shadow: none;
-  }
-  .education-stack {
-    padding-bottom: 0;
-  }
-  .education-stack-stage,
-  .education-stack-stage:last-child {
-    min-height: 0;
-    margin-bottom: 1rem;
   }
 }
 

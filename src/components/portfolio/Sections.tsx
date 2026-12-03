@@ -213,31 +213,6 @@ export function Sections() {
       () => {
         if (prefersReducedMotion()) return;
         const context = gsap.context(() => {
-          const educationCards = gsap.utils.toArray<HTMLElement>(
-            ".education-stack-card",
-          );
-          educationCards.slice(0, -1).forEach((card, index) => {
-            const nextCard = educationCards[index + 1];
-            if (!nextCard) return;
-
-            gsap.fromTo(
-              card,
-              { scale: 1, opacity: 1 },
-              {
-                scale: 0.92,
-                opacity: 0.68,
-                transformOrigin: "top center",
-                ease: "none",
-                scrollTrigger: {
-                  trigger: nextCard,
-                  start: "top bottom",
-                  end: "top top+=96",
-                  scrub: 0.35,
-                },
-              },
-            );
-          });
-
           gsap.utils
             .toArray<HTMLElement>("[data-reveal]")
             .forEach((element) => {
@@ -399,38 +374,37 @@ export function Sections() {
         </div>
       </Section>
       <Section id="education" number="03" title="Educational Background">
-        <div className="education-stack">
-          {c.education.map((item, index) => (
-            <div className="education-stack-stage" key={item.degree}>
-              <article
-                className="education-stack-card education-row border border-border bg-surface px-5 py-6 sm:px-6 sm:py-8"
-                data-stack-index={index}
-              >
-                <span className="institution-mark" aria-hidden="true">
-                  {item.logo ? (
-                    <img
-                      src={item.logo}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={item.logoShape === "wide" ? "institution-logo-wide" : ""}
-                      onError={(event) => {
-                        event.currentTarget.hidden = true;
-                      }}
-                    />
-                  ) : null}
-                  <span>{item.monogram}</span>
-                </span>
-                <div className="education-copy">
-                  <h3 className="education-institution">{item.institution}</h3>
-                  <p className="education-degree">{item.degree}</p>
-                  <p className="education-meta">
-                    <span>{item.period}</span>
-                    {item.note && <span>{item.note}</span>}
-                  </p>
-                </div>
-              </article>
-            </div>
+        <div className="education-list">
+          {c.education.map((item) => (
+            <article
+              key={item.degree}
+              data-reveal
+              className="education-row border border-border bg-surface/40 px-5 py-6 sm:px-6 sm:py-8"
+            >
+              <span className="institution-mark" aria-hidden="true">
+                {item.logo ? (
+                  <img
+                    src={item.logo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={item.logoShape === "wide" ? "institution-logo-wide" : ""}
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                ) : null}
+                <span>{item.monogram}</span>
+              </span>
+              <div className="education-copy">
+                <h3 className="education-institution">{item.institution}</h3>
+                <p className="education-degree">{item.degree}</p>
+                <p className="education-meta">
+                  <span>{item.period}</span>
+                  {item.note && <span>{item.note}</span>}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </Section>
