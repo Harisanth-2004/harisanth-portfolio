@@ -564,6 +564,25 @@ export function Sections() {
               <p className="t-body mt-4 text-muted-foreground">
                 {activity.summary}
               </p>
+              {selected === "mgmt" &&
+                activity.club === "Muthoot Business School Media Club" && (
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="mt-5 border-t border-border"
+                  >
+                    <AccordionItem value="ethnic-day" className="border-0">
+                      <AccordionTrigger className="min-h-12 gap-4 py-3 text-left text-sm hover:no-underline">
+                        Ethnic Day · 2 November 2026
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-3 text-sm leading-relaxed text-muted-foreground">
+                        As part of the PGDM media team, I helped organise an
+                        Ethnic Day with games and entertainment, and covered the
+                        event using my phone.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                )}
             </article>
           ))}
         </div>
