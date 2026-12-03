@@ -51,23 +51,11 @@ import ksumSelfiePhoto from "@/assets/ksum-iedc-team-selfie.jpg";
 import ksumCohortPhoto from "@/assets/ksum-iedc-cohort-jul-2025.jpg";
 
 const LEARNING_TEAM = [
-  { name: "Vicky Bishwas", url: "https://www.linkedin.com/in/vicky-bishwas/" },
-  {
-    name: "Thillai Kathir",
-    url: "https://www.linkedin.com/in/thillai-kathir-26303a27a/",
-  },
-  {
-    name: "Thomas George",
-    url: "https://www.linkedin.com/in/thomas-george-171652330/",
-  },
-  {
-    name: "Gokula K Monish",
-    url: "https://www.linkedin.com/in/gokula-k-monish-4b0438220/",
-  },
-  {
-    name: "Achraj Yalamanchili",
-    url: "https://www.linkedin.com/in/achraj-yalamanchili-06426a394/",
-  },
+  "Vicky Bishwas",
+  "Thillai Kathir",
+  "Thomas George",
+  "Gokula K Monish",
+  "Achraj Yalamanchili",
 ];
 
 const PHOTOGRAPHS = [
@@ -158,6 +146,7 @@ const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
   projects: FolderOpen,
   certifications: Award,
   achievements: Trophy,
+  testimonials: Quote,
   contact: Mail,
 };
 
@@ -327,14 +316,14 @@ export function Sections() {
   if (mode === "neutral") return null;
 
   const contentLinks: [string, string, SectionId][] = [
-    ["01", "Introduction", "about"],
-    ["02", "My philosophy", "philosophy"],
-    ["03", "Educational Background", "education"],
-    ["04", "Experience", "experience"],
-    ["05", "Club activities", "clubs"],
-    ["06", "Hobbies & interests", "hobbies"],
-    ["07", "Projects and achievements", "projects"],
-    ["08", "Certifications", "certifications"],
+    ["01", "Educational Background", "education"],
+    ["02", "Certifications", "certifications"],
+    ["03", "Introduction", "about"],
+    ["04", "My philosophy", "philosophy"],
+    ["05", "Experience", "experience"],
+    ["06", "Club activities", "clubs"],
+    ["07", "Hobbies & interests", "hobbies"],
+    ["08", "Projects and achievements", "projects"],
     [
       "09",
       selected === "mgmt" ? "Campus life" : "Achievements",
@@ -348,7 +337,12 @@ export function Sections() {
       ["12", "Future Development Plan", "development"],
     );
   }
-  contentLinks.push([selected === "mgmt" ? "13" : "10", "Contact", "contact"]);
+  contentLinks.push([
+    selected === "mgmt" ? "13" : "10",
+    "Testimonials",
+    "testimonials",
+  ]);
+  contentLinks.push([selected === "mgmt" ? "14" : "11", "Contact", "contact"]);
 
   return (
     <div ref={root} className="portfolio-content">
@@ -360,7 +354,7 @@ export function Sections() {
           <Button
             variant="ghost"
             className="h-11 rounded-none px-0 text-xs"
-            onClick={() => scrollToSection("about")}
+            onClick={() => scrollToSection("education")}
           >
             Begin <ArrowDown />
           </Button>
@@ -397,57 +391,7 @@ export function Sections() {
             })}
         </nav>
       </div>
-      <Section id="about" number="01" title="Introduction">
-        <div className="about-grid" data-reveal>
-          <p className="t-lede max-w-[40ch]">{c.about.lede}</p>
-          <div className="space-y-6">
-            {c.about.body.map((p) => (
-              <p key={p} className="t-body text-muted-foreground">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-        <p className="t-meta mt-12 text-muted-foreground">
-          {PERSON.location} <span className="mx-3 text-signal">↗</span> {c.code}
-        </p>
-      </Section>
-      <Section id="philosophy" number="02" title="My philosophy">
-        <div className="philosophy-layout" data-reveal>
-          <blockquote className="philosophy-quote">
-            <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
-              “Munde munde matir bhinna.”
-            </p>
-            <p className="philosophy-translation">
-              In every head, a different mind.
-            </p>
-            <footer className="t-meta mt-5 text-muted-foreground">
-              A phrase I came across at an art exhibit by Jyoti Bhatt
-            </footer>
-          </blockquote>
-          <div className="philosophy-copy t-body text-muted-foreground">
-            <p>
-              I take it to mean more than simply having different opinions. Each
-              of us sees a situation through a different life: our experiences,
-              priorities, hopes, and fears shape what seems right.
-            </p>
-            <p>
-              That difference becomes clearest when a decision has to be made.
-              Every choice carries tradeoffs, and no decision will satisfy
-              everyone. Trying to earn universal approval can make us avoid the
-              responsibility of choosing at all.
-            </p>
-            <p>
-              For me, a good decision begins with listening carefully, being
-              honest about who and what may be affected, and choosing with care.
-              Disagreement is not always proof that a choice was wrong; it is a
-              reason to explain the thinking, stay humble, and remain open to
-              changing course when new understanding calls for it.
-            </p>
-          </div>
-        </div>
-      </Section>
-      <Section id="education" number="03" title="Educational Background">
+      <Section id="education" number="01" title="Educational Background">
         <div className="education-list">
           {c.education.map((item) => (
             <article
@@ -484,9 +428,141 @@ export function Sections() {
           ))}
         </div>
       </Section>
+      <Section id="certifications" number="02" title="Certifications">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="t-meta text-muted-foreground">
+            {c.code} / {String(c.certifications.length).padStart(2, "0")}{" "}
+            certifications
+          </p>
+          <a
+            href={`https://${PERSON.linkedin}`}
+            target="_blank"
+            rel="noreferrer"
+            className="link-u inline-flex min-h-11 items-center gap-1 text-sm"
+          >
+            LinkedIn profile <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+        <div id="credentials-list" className="credentials-list">
+          {c.certifications.map((cert, index) => {
+            const isOpen = openCredentials[selected].includes(cert.name);
+            const imageId = `credential-image-${selected}-${index}`;
+            return (
+              <article key={cert.name} className="credential-row">
+                <span className="credential-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="t-title">{cert.name}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {cert.issuer}
+                  </p>
+                </div>
+                <div className="credential-meta">
+                  {cert.issued && <span>{cert.issued}</span>}
+                  {cert.note && <span>{cert.note}</span>}
+                  {cert.image ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      aria-expanded={isOpen}
+                      aria-controls={imageId}
+                      onClick={() =>
+                        setOpenCredentials((previous) => ({
+                          ...previous,
+                          [selected]: isOpen
+                            ? previous[selected].filter(
+                                (name) => name !== cert.name,
+                              )
+                            : [...previous[selected], cert.name],
+                        }))
+                      }
+                      className="credential-toggle min-h-10 rounded-none"
+                    >
+                      {isOpen ? (
+                        <EyeOff size={14} aria-hidden="true" />
+                      ) : (
+                        <Eye size={14} aria-hidden="true" />
+                      )}
+                      {isOpen ? "Hide credential" : "Show credential"}
+                    </Button>
+                  ) : null}
+                </div>
+                {cert.image && (
+                  <div
+                    id={imageId}
+                    className="credential-image-wrap"
+                    hidden={!isOpen}
+                  >
+                    {isOpen && (
+                      <img
+                        src={cert.image}
+                        alt={`${cert.name} certificate issued by ${cert.issuer}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </Section>
+      <Section id="about" number="03" title="Introduction">
+        <div className="about-grid" data-reveal>
+          <p className="t-lede max-w-[40ch]">{c.about.lede}</p>
+          <div className="space-y-6">
+            {c.about.body.map((p) => (
+              <p key={p} className="t-body text-muted-foreground">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+        <p className="t-meta mt-12 text-muted-foreground">
+          {PERSON.location} <span className="mx-3 text-signal">↗</span> {c.code}
+        </p>
+      </Section>
+      <Section id="philosophy" number="04" title="My philosophy">
+        <div className="philosophy-layout" data-reveal>
+          <blockquote className="philosophy-quote">
+            <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+              “Munde munde matir bhinna.”
+            </p>
+            <p className="philosophy-translation">
+              In every head, a different mind.
+            </p>
+            <footer className="t-meta mt-5 text-muted-foreground">
+              A phrase I came across at an art exhibit by Jyoti Bhatt
+            </footer>
+          </blockquote>
+          <div className="philosophy-copy t-body text-muted-foreground">
+            <p>
+              I take it to mean more than simply having different opinions. Each
+              of us sees a situation through a different life: our experiences,
+              priorities, hopes, and fears shape what seems right.
+            </p>
+            <p>
+              That difference becomes clearest when a decision has to be made.
+              Every choice carries tradeoffs, and no decision will satisfy
+              everyone. Trying to earn universal approval can make us avoid the
+              responsibility of choosing at all.
+            </p>
+            <p>
+              For me, a good decision begins with listening carefully, being
+              honest about who and what may be affected, and choosing with care.
+              Disagreement is not always proof that a choice was wrong; it is a
+              reason to explain the thinking, stay humble, and remain open to
+              changing course when new understanding calls for it.
+            </p>
+          </div>
+        </div>
+      </Section>
+
       <Section
         id="experience"
-        number="04"
+        number="05"
         title={
           selected === "eng"
             ? "Industrial internships"
@@ -548,7 +624,7 @@ export function Sections() {
           ))}
         </Accordion>
       </Section>
-      <Section id="clubs" number="05" title="Club activities">
+      <Section id="clubs" number="06" title="Club activities">
         <div className="club-grid grid gap-3 md:grid-cols-2">
           {c.clubs.map((activity, index) => (
             <article
@@ -631,7 +707,7 @@ export function Sections() {
           </figure>
         )}
       </Section>
-      <Section id="hobbies" number="06" title="Hobbies & interests">
+      <Section id="hobbies" number="07" title="Hobbies & interests">
         <div
           className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
         >
@@ -801,7 +877,7 @@ export function Sections() {
         </div>
       </Section>
       {c.projects.length > 0 && (
-        <Section id="projects" number="07" title="Projects and achievements">
+        <Section id="projects" number="08" title="Projects and achievements">
           {c.projects.map((project, i) => (
             <article
               key={project.id}
@@ -901,87 +977,7 @@ export function Sections() {
           ))}
         </Section>
       )}
-      <Section id="certifications" number="08" title="Certifications">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="t-meta text-muted-foreground">
-            {c.code} / {String(c.certifications.length).padStart(2, "0")}{" "}
-            certifications
-          </p>
-          <a
-            href={`https://${PERSON.linkedin}`}
-            target="_blank"
-            rel="noreferrer"
-            className="link-u inline-flex min-h-11 items-center gap-1 text-sm"
-          >
-            LinkedIn profile <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-        <div id="credentials-list" className="credentials-list">
-          {c.certifications.map((cert, index) => {
-            const isOpen = openCredentials[selected].includes(cert.name);
-            const imageId = `credential-image-${selected}-${index}`;
-            return (
-              <article key={cert.name} className="credential-row">
-                <span className="credential-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="t-title">{cert.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {cert.issuer}
-                  </p>
-                </div>
-                <div className="credential-meta">
-                  {cert.issued && <span>{cert.issued}</span>}
-                  {cert.note && <span>{cert.note}</span>}
-                  {cert.image ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      aria-expanded={isOpen}
-                      aria-controls={imageId}
-                      onClick={() =>
-                        setOpenCredentials((previous) => ({
-                          ...previous,
-                          [selected]: isOpen
-                            ? previous[selected].filter(
-                                (name) => name !== cert.name,
-                              )
-                            : [...previous[selected], cert.name],
-                        }))
-                      }
-                      className="credential-toggle min-h-10 rounded-none"
-                    >
-                      {isOpen ? (
-                        <EyeOff size={14} aria-hidden="true" />
-                      ) : (
-                        <Eye size={14} aria-hidden="true" />
-                      )}
-                      {isOpen ? "Hide credential" : "Show credential"}
-                    </Button>
-                  ) : null}
-                </div>
-                {cert.image && (
-                  <div
-                    id={imageId}
-                    className="credential-image-wrap"
-                    hidden={!isOpen}
-                  >
-                    {isOpen && (
-                      <img
-                        src={cert.image}
-                        alt={`${cert.name} certificate issued by ${cert.issuer}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </Section>
+
       <Section
         id="achievements"
         number="09"
@@ -1115,7 +1111,7 @@ export function Sections() {
         {selected === "mgmt" && (
           <>
             <figure
-              className="tarang-feature speak-india-feature mb-10 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
+              className="tarang-feature speak-india-feature mb-10 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[.8fr_1.2fr]"
               data-reveal
             >
               <div className="speak-india-photo overflow-hidden">
@@ -1192,21 +1188,80 @@ export function Sections() {
               </div>
               <ul className="learning-team-list mt-4 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
                 {LEARNING_TEAM.map((member) => (
-                  <li key={member.url}>
-                    <a
-                      className="learning-team-link flex min-h-12 items-center justify-between gap-3 border-b border-border py-3 text-sm transition-colors hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal"
-                      href={member.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <span>{member.name}</span>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-muted-foreground">
-                        LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-                      </span>
-                    </a>
+                  <li key={member}>
+                    <span className="learning-team-link flex min-h-12 items-center border-b border-border py-3 text-sm">
+                      {member}
+                    </span>
                   </li>
                 ))}
               </ul>
+              <div className="mt-8">
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="leadership-reflection-panel border border-border bg-surface/40"
+                >
+                  <AccordionItem value="cbt-presentations" className="border-0">
+                    <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
+                      <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                        <span className="t-title">
+                          Current Business Trends (CBT)
+                        </span>
+                        <span className="text-sm font-normal text-muted-foreground">
+                          A reflection on presenting current business issues
+                        </span>
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="border-t border-border px-5 pb-6 pt-5 sm:px-7">
+                      <p className="t-body max-w-[70ch] text-muted-foreground">
+                        These presentations pushed me to connect current
+                        developments with the choices facing companies and
+                        customers. I learned to look beyond a headline and ask
+                        what it means for the people affected, the competition
+                        around it, and the strategy behind a company’s next
+                        move.
+                      </p>
+                      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                        <li className="border-t border-border pt-3">
+                          <p className="t-meta text-signal">
+                            01 / Digital payments
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed">
+                            UPI and Merchant Discount Rate (MDR), including
+                            merchant costs and potential customer impact.
+                          </p>
+                        </li>
+                        <li className="border-t border-border pt-3">
+                          <p className="t-meta text-signal">
+                            02 / Artificial intelligence
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed">
+                            China’s AI bubble debate and the possibility of a
+                            market correction.
+                          </p>
+                        </li>
+                        <li className="border-t border-border pt-3">
+                          <p className="t-meta text-signal">
+                            03 / Semiconductors
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed">
+                            China’s race to develop AI chips.
+                          </p>
+                        </li>
+                        <li className="border-t border-border pt-3">
+                          <p className="t-meta text-signal">
+                            04 / Diversification
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed">
+                            GAIL’s proposed move into the data centre business
+                            and its potential use of existing infrastructure.
+                          </p>
+                        </li>
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </div>
             </section>
           </>
         )}
@@ -1524,62 +1579,6 @@ export function Sections() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-          <Accordion
-            type="single"
-            collapsible
-            className="leadership-reflection-panel mt-4 border border-border bg-surface/40"
-          >
-            <AccordionItem value="cbt-presentations" className="border-0">
-              <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
-                <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <span className="t-title">Current Business Trends (CBT)</span>
-                  <span className="text-sm font-normal text-muted-foreground">
-                    A reflection on presenting current business issues
-                  </span>
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="border-t border-border px-5 pb-6 pt-5 sm:px-7">
-                <p className="t-body max-w-[70ch] text-muted-foreground">
-                  These presentations pushed me to connect current developments
-                  with the choices facing companies and customers. I learned to
-                  look beyond a headline and ask what it means for the people
-                  affected, the competition around it, and the strategy behind a
-                  company’s next move.
-                </p>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <li className="border-t border-border pt-3">
-                    <p className="t-meta text-signal">01 / Digital payments</p>
-                    <p className="mt-2 text-sm leading-relaxed">
-                      UPI and Merchant Discount Rate (MDR), including merchant
-                      costs and potential customer impact.
-                    </p>
-                  </li>
-                  <li className="border-t border-border pt-3">
-                    <p className="t-meta text-signal">
-                      02 / Artificial intelligence
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed">
-                      China’s AI bubble debate and the possibility of a market
-                      correction.
-                    </p>
-                  </li>
-                  <li className="border-t border-border pt-3">
-                    <p className="t-meta text-signal">03 / Semiconductors</p>
-                    <p className="mt-2 text-sm leading-relaxed">
-                      China’s race to develop AI chips.
-                    </p>
-                  </li>
-                  <li className="border-t border-border pt-3">
-                    <p className="t-meta text-signal">04 / Diversification</p>
-                    <p className="mt-2 text-sm leading-relaxed">
-                      GAIL’s proposed move into the data centre business and its
-                      potential use of existing infrastructure.
-                    </p>
-                  </li>
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
         </Section>
       )}
       {selected === "mgmt" && c.futureDevelopment && (
@@ -1602,8 +1601,20 @@ export function Sections() {
         </Section>
       )}
       <Section
-        id="contact"
+        id="testimonials"
         number={selected === "mgmt" ? "13" : "10"}
+        title="Testimonials"
+      >
+        <div className="border-t border-border py-6" data-reveal>
+          <p className="t-body max-w-[60ch] text-muted-foreground">
+            A space for reflections from people I’ve learned and worked
+            alongside.
+          </p>
+        </div>
+      </Section>
+      <Section
+        id="contact"
+        number={selected === "mgmt" ? "14" : "11"}
         title="Let’s connect"
       >
         <div data-reveal>
@@ -1664,3 +1675,4 @@ export function Sections() {
     </div>
   );
 }
+

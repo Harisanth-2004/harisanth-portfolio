@@ -44,6 +44,7 @@ const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   projects: FolderOpen,
   certifications: Award,
   achievements: Trophy,
+  testimonials: Quote,
   contact: Mail,
 };
 
@@ -60,6 +61,7 @@ const DESKTOP_SECTION_LABELS: Record<SectionId, string> = {
   projects: "Projects",
   certifications: "Credentials",
   achievements: "Achievements",
+  testimonials: "Testimonials",
   contact: "Contact",
 };
 
@@ -316,9 +318,14 @@ export function Navigator() {
         >
           <span className="t-meta shrink-0 text-muted-foreground">Index</span>
           <span className="mobile-index-current">{label}</span>
-          {navExpanded ? <X className="shrink-0" /> : <ChevronDown className="shrink-0" />}
+          {navExpanded ? (
+            <X className="shrink-0" />
+          ) : (
+            <ChevronDown className="shrink-0" />
+          )}
         </Button>
       </div>
     </>
   );
 }
+

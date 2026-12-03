@@ -186,12 +186,22 @@ export function Hero() {
         inert={mode !== "neutral"}
         className="absolute inset-0 z-10"
       >
-        <div className="cover-meta absolute inset-x-5 top-[38%] flex items-center justify-between gap-6 sm:inset-x-8 lg:inset-x-[5vw]">
-          <p data-stagger className="max-w-[38ch] text-sm sm:text-base">
-            Electrical Engineer / Management Student / Project Coordinator
+        <div className="cover-meta absolute inset-x-5 top-[38%] flex flex-wrap items-center justify-between gap-3 sm:inset-x-8 sm:gap-6 lg:inset-x-[5vw]">
+          <p data-stagger className="max-w-[42ch] text-sm sm:text-base">
+            Manager in the making — connecting customer insight, projects and
+            people.
           </p>
-          <p data-stagger className="hidden text-right text-sm sm:block">
-            {PERSON.location} &nbsp; / &nbsp; Portfolio 2026
+          <p data-stagger className="text-right text-xs sm:text-sm">
+            <a
+              href={`https://${PERSON.linkedin}`}
+              target="_blank"
+              rel="noreferrer"
+              className="link-u"
+            >
+              LinkedIn ↗
+            </a>
+            <span className="mx-3">/</span>
+            {PERSON.location}
           </p>
         </div>
 
@@ -245,8 +255,8 @@ export function Hero() {
             data-stagger
             className="hero-cta-group mt-8 flex flex-wrap gap-3"
           >
-            <HeroCta onClick={() => scrollToSection("about")} primary>
-              Explore engineering
+            <HeroCta onClick={() => scrollToSection("education")} primary>
+              Explore academics
             </HeroCta>
             <HeroCta onClick={() => setMode("mgmt")}>
               <span className="hero-cta-full">Switch to PGDM →</span>
@@ -293,7 +303,7 @@ export function Hero() {
             data-stagger
             className="hero-cta-group mt-8 flex flex-wrap gap-3"
           >
-            <HeroCta onClick={() => scrollToSection("about")} primary>
+            <HeroCta onClick={() => scrollToSection("education")} primary>
               Read profile
             </HeroCta>
             <HeroCta onClick={() => setMode("eng")}>

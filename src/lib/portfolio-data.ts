@@ -6,18 +6,19 @@
 export type Mode = "eng" | "mgmt";
 
 export const SECTIONS = [
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
   { id: "about", label: "About" },
   { id: "philosophy", label: "My philosophy" },
-  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
   { id: "clubs", label: "Club activities" },
   { id: "hobbies", label: "Hobbies & interests" },
   { id: "projects", label: "Projects" },
-  { id: "certifications", label: "Certifications" },
   { id: "achievements", label: "Achievements" },
   { id: "goals", label: "Career goals" },
   { id: "reflections", label: "Personal reflections" },
   { id: "development", label: "Future development plan" },
+  { id: "testimonials", label: "Testimonials" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -46,10 +47,10 @@ const ABOUT = {
     ],
   },
   mgmt: {
-    lede: "B.Tech shaped a management mindset in me: I began noticing the people, projects and resources behind every technical outcome.",
+    lede: "I’m developing into a manager who connects customer insight with the people, projects and resources behind execution.",
     body: [
-      "At MITS, coordinating technical events and project work made this practical: budgets, suppliers, timelines and teams all influenced delivery.",
-      "That experience drew me to a PGDM. I’m now pursuing marketing, where I want to bring this perspective to understanding customers and building relevant brands.",
+      "Coordinating projects and student programmes taught me that good outcomes depend on people, budgets, suppliers and timelines as much as the idea itself.",
+      "That perspective draws me to marketing, where customer understanding and thoughtful resource allocation can shape stronger brand decisions.",
     ],
   },
 };
@@ -362,7 +363,7 @@ export const CONTENT: Record<Mode, ModeContent> = {
       meta: "Muthoot Business School · 2026–2028",
       lines: ["PGDM at", "MBS."],
       summary:
-        "With a growing interest in marketing, I’m exploring how customer insight can shape stronger brand decisions.",
+        "Manager in the making, exploring how customer insight, project choices and resource allocation shape stronger brands.",
     },
     about: ABOUT.mgmt,
     education: EDUCATION,
@@ -525,3 +526,4 @@ export const COMPETITORS = [
   "Kerala Bank",
   "Muthoot FinCorp",
 ];
+

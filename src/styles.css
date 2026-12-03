@@ -989,8 +989,10 @@ main p:not(.t-meta) {
 }
 .speak-india-photo {
   aspect-ratio: 4 / 3;
+  align-self: start;
   min-width: 0;
   min-height: 16rem;
+  max-height: 34rem;
   background: var(--surface);
 }
 .speak-india-photo img {
@@ -1003,7 +1005,8 @@ main p:not(.t-meta) {
 }
 @media (min-width: 768px) {
   .speak-india-photo {
-    aspect-ratio: auto;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
   }
 }
 .siep-photo img {
@@ -1716,3 +1719,4 @@ main p:not(.t-meta) {
     transform: scaleX(1);
   }
 }
+
