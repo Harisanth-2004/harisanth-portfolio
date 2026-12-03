@@ -1202,40 +1202,6 @@ main p:not(.t-meta) {
 .credentials-list {
   border-top: 1px solid var(--border);
 }
-.section-circuit {
-  width: 5.5rem;
-  height: 2.4rem;
-  align-self: center;
-  color: var(--signal);
-  opacity: 0.52;
-  stroke: currentColor;
-  stroke-width: 1.1;
-  vector-effect: non-scaling-stroke;
-}
-.section-circuit circle {
-  fill: var(--background);
-  stroke: currentColor;
-}
-.section-strategy {
-  width: 5.5rem;
-  height: 2.4rem;
-  align-self: center;
-  color: var(--signal);
-  opacity: 0.58;
-  stroke: currentColor;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-.section-strategy circle {
-  fill: var(--background);
-  stroke: currentColor;
-}
-.section-top-engineering {
-  grid-template-columns: 40px minmax(0, 1fr) 5.5rem;
-}
-.section-top-management {
-  grid-template-columns: 40px minmax(0, 1fr) 5.5rem;
-}
 :root[data-mode="eng"] .education-row {
   position: relative;
 }
@@ -1463,22 +1429,6 @@ main p:not(.t-meta) {
   }
 }
 @media (max-width: 639px) {
-  .section-top-engineering {
-    grid-template-columns: 40px minmax(0, 1fr) 3rem;
-  }
-  .section-top-management {
-    grid-template-columns: 40px minmax(0, 1fr) 3rem;
-  }
-  .section-top-engineering .section-circuit {
-    display: block;
-    width: 3rem;
-    height: 1.75rem;
-  }
-  .section-top-management .section-strategy {
-    display: block;
-    width: 3rem;
-    height: 1.75rem;
-  }
 }
 
 /* The mobile section dock stays thumb-reachable, then gets out of the way while reading. */

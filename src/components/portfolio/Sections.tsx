@@ -155,46 +155,6 @@ function contentsIcon(id: SectionId, selected: Mode): LucideIcon {
   return CONTENT_ICONS[id];
 }
 
-function CircuitMark({ variant }: { variant: number }) {
-  const paths =
-    [
-      ["M2 27H25V9H52V22H91", "M52 9V2H75", "M25 27V36H43"],
-      ["M2 9H39V27H67V14H91", "M39 27V36H19", "M67 14V2H81"],
-      ["M2 20H22V7H48V30H91", "M22 20V36H43", "M48 7V2H68"],
-    ][variant % 3] ?? [];
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 94 38"
-      className="section-circuit"
-      fill="none"
-    >
-      {paths.map((path) => (
-        <path key={path} d={path} />
-      ))}
-      <circle cx={variant % 2 ? 39 : 25} cy={variant % 2 ? 27 : 27} r="2.5" />
-      <circle cx={variant % 2 ? 67 : 52} cy={variant % 2 ? 14 : 22} r="2.5" />
-    </svg>
-  );
-}
-
-function StrategyMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 94 38"
-      className="section-strategy"
-      fill="none"
-    >
-      <path d="M3 27C17 27 18 9 34 9s18 20 32 20S83 12 91 12" />
-      <circle cx="3" cy="27" r="2.5" />
-      <circle cx="34" cy="9" r="3.5" />
-      <circle cx="66" cy="29" r="2.5" />
-      <circle cx="91" cy="12" r="2.5" />
-    </svg>
-  );
-}
-
 function Section({
   id,
   number,
@@ -206,21 +166,14 @@ function Section({
   title: string;
   children: ReactNode;
 }) {
-  const { mode } = usePortfolio();
-  const variant = Number(number) || 0;
   return (
     <section id={id} className="portfolio-section border-t border-border">
-      <div
-        className={`section-top ${mode === "eng" ? "section-top-engineering" : "section-top-management"}`}
-        data-reveal
-      >
+      <div className="section-top" data-reveal>
         <span className="t-meta pt-2 text-signal">{number} /</span>
         <h2 data-section-title tabIndex={-1} className="t-section outline-none">
           {title}
           <span className="text-signal">.</span>
         </h2>
-        {mode === "eng" && <CircuitMark variant={variant} />}
-        {mode === "mgmt" && <StrategyMark />}
       </div>
       {children}
     </section>
