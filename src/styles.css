@@ -624,7 +624,9 @@ html.dark[data-mode="mgmt"] {
   .t-section {
     font-size: 3.5rem;
   }
-  .education-row { gap: 1.1rem; }
+  .education-row {
+    gap: 1.1rem;
+  }
 }
 @media (min-width: 1024px) {
   .portfolio-hero {
@@ -703,6 +705,36 @@ html.dark[data-mode="mgmt"] {
   }
   .portfolio-header [role="group"] button {
     padding-inline: 8px;
+  }
+}
+
+/* Improve reading comfort on desktop while preserving the phone type scale. */
+@media (min-width: 1024px) {
+  .portfolio-content {
+    font-size: 1.125rem;
+  }
+
+  .portfolio-content .t-body {
+    font-size: 1.125rem;
+  }
+
+  .portfolio-content .t-meta {
+    font-size: 0.8125rem;
+  }
+
+  .portfolio-content .text-sm {
+    font-size: 1rem;
+  }
+
+  .portfolio-content .text-xs {
+    font-size: 0.875rem;
+  }
+
+  .portfolio-content p,
+  .portfolio-content a,
+  .portfolio-content span,
+  .portfolio-content li {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -1476,11 +1508,17 @@ html.dark[data-mode="mgmt"] {
   animation: page-snapshot-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes page-snapshot-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
 @keyframes page-snapshot-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root),
@@ -1664,4 +1702,3 @@ html.dark[data-mode="mgmt"] {
     transform: scaleX(1);
   }
 }
-

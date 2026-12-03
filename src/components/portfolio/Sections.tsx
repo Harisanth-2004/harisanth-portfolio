@@ -71,18 +71,78 @@ const LEARNING_TEAM = [
 ];
 
 const PHOTOGRAPHS = [
-  { src: "qutub-minar-flight.jpeg", alt: "Qutub Minar rising into open sky as a plane passes nearby.", width: 960, height: 1280 },
-  { src: "red-fort-detail.jpeg", alt: "Red sandstone walls and towers in warm evening light.", width: 960, height: 1280 },
-  { src: "lotus-temple-bird.jpeg", alt: "The Lotus Temple framed against blue sky, with a bird above it.", width: 960, height: 1280 },
-  { src: "stone-pavilion.jpeg", alt: "A rooftop pavilion and stone architecture in late sunlight.", width: 960, height: 1280 },
-  { src: "pendant-lights.jpeg", alt: "Pendant lights receding through a dim interior.", width: 576, height: 1280 },
-  { src: "sunlit-arched-facade.jpeg", alt: "An ornate arched stone facade lit by the low sun.", width: 960, height: 1280 },
-  { src: "window-palms.jpeg", alt: "Palm leaves seen through a window from a dark room.", width: 608, height: 1080 },
-  { src: "plant-shelves.jpeg", alt: "Layered indoor plant shelves beneath a pendant lamp.", width: 576, height: 1280 },
-  { src: "fort-paragon-sign.jpeg", alt: "The Fort Paragon sign partly framed by dense greenery.", width: 960, height: 1280 },
-  { src: "dark-suv-night-wide.jpeg", alt: "A dark SUV photographed sideways at night.", width: 577, height: 1280 },
-  { src: "suv-headlamp.jpeg", alt: "Close view of a black SUV's headlamp, grille and reflections.", width: 576, height: 1280 },
-  { src: "1930s-sign.jpeg", alt: "A circular wooden sign for a nostalgic restaurant, lit from above.", width: 576, height: 1280 },
+  {
+    src: "qutub-minar-flight.jpeg",
+    alt: "Qutub Minar rising into open sky as a plane passes nearby.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "red-fort-detail.jpeg",
+    alt: "Red sandstone walls and towers in warm evening light.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "lotus-temple-bird.jpeg",
+    alt: "The Lotus Temple framed against blue sky, with a bird above it.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "stone-pavilion.jpeg",
+    alt: "A rooftop pavilion and stone architecture in late sunlight.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "pendant-lights.jpeg",
+    alt: "Pendant lights receding through a dim interior.",
+    width: 576,
+    height: 1280,
+  },
+  {
+    src: "sunlit-arched-facade.jpeg",
+    alt: "An ornate arched stone facade lit by the low sun.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "window-palms.jpeg",
+    alt: "Palm leaves seen through a window from a dark room.",
+    width: 608,
+    height: 1080,
+  },
+  {
+    src: "plant-shelves.jpeg",
+    alt: "Layered indoor plant shelves beneath a pendant lamp.",
+    width: 576,
+    height: 1280,
+  },
+  {
+    src: "fort-paragon-sign.jpeg",
+    alt: "The Fort Paragon sign partly framed by dense greenery.",
+    width: 960,
+    height: 1280,
+  },
+  {
+    src: "dark-suv-night-wide.jpeg",
+    alt: "A dark SUV photographed sideways at night.",
+    width: 577,
+    height: 1280,
+  },
+  {
+    src: "suv-headlamp.jpeg",
+    alt: "Close view of a black SUV's headlamp, grille and reflections.",
+    width: 576,
+    height: 1280,
+  },
+  {
+    src: "1930s-sign.jpeg",
+    alt: "A circular wooden sign for a nostalgic restaurant, lit from above.",
+    width: 576,
+    height: 1280,
+  },
 ];
 
 const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
@@ -275,7 +335,11 @@ export function Sections() {
     ["06", "Hobbies & interests", "hobbies"],
     ["07", "Projects and achievements", "projects"],
     ["08", "Certifications", "certifications"],
-    ["09", selected === "mgmt" ? "Campus life" : "Achievements", "achievements"],
+    [
+      "09",
+      selected === "mgmt" ? "Campus life" : "Achievements",
+      "achievements",
+    ],
   ];
   if (selected === "mgmt") {
     contentLinks.push(
@@ -354,7 +418,9 @@ export function Sections() {
             <p className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
               “Munde munde matir bhinna.”
             </p>
-            <p className="philosophy-translation">In every head, a different mind.</p>
+            <p className="philosophy-translation">
+              In every head, a different mind.
+            </p>
             <footer className="t-meta mt-5 text-muted-foreground">
               A phrase I came across at an art exhibit by Jyoti Bhatt
             </footer>
@@ -396,7 +462,9 @@ export function Sections() {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className={item.logoShape === "wide" ? "institution-logo-wide" : ""}
+                    className={
+                      item.logoShape === "wide" ? "institution-logo-wide" : ""
+                    }
                     onError={(event) => {
                       event.currentTarget.hidden = true;
                     }}
@@ -551,26 +619,25 @@ export function Sections() {
           {[
             {
               title: "Photography",
-              detail: "Off-center frames, close details and familiar places seen differently.",
+              detail:
+                "Off-center frames, close details and familiar places seen differently.",
               Icon: Camera,
             },
             {
               title: "Music",
-              detail: "Listening to music is one of my favourite ways to reset and recharge.",
+              detail:
+                "Listening to music is one of my favourite ways to reset and recharge.",
               Icon: Music2,
             },
             {
               title: "Cars",
-              detail: "I have a lasting interest in cars, from their design to the engineering behind them.",
+              detail:
+                "I have a lasting interest in cars, from their design to the engineering behind them.",
               Icon: CarFront,
             },
-          ].map(({ title, detail, Icon }, index) => (
+          ].map(({ title, detail, Icon }, index) =>
             title === "Photography" ? (
-              <div
-                key={title}
-                className="photography-card-wrap"
-                data-reveal
-              >
+              <div key={title} className="photography-card-wrap" data-reveal>
                 <button
                   type="button"
                   className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
@@ -579,7 +646,9 @@ export function Sections() {
                   onClick={() => setPhotographyOpen((open) => !open)}
                 >
                   <span className="flex items-center justify-between border-b border-border pb-4">
-                    <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
+                    <span className="t-meta text-signal">
+                      0{index + 1} / PERSONAL
+                    </span>
                     <span className="flex items-center gap-3 text-signal">
                       <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
                       <ChevronDown
@@ -591,9 +660,16 @@ export function Sections() {
                     </span>
                   </span>
                   <span className="t-title mt-5 block">{title}</span>
-                  <span className="t-body mt-3 block text-muted-foreground">{detail}</span>
-                  <span className="t-meta mt-5 block text-signal" aria-hidden="true">
-                    {photographyOpen ? "Close photo series" : "View photo series"}
+                  <span className="t-body mt-3 block text-muted-foreground">
+                    {detail}
+                  </span>
+                  <span
+                    className="t-meta mt-5 block text-signal"
+                    aria-hidden="true"
+                  >
+                    {photographyOpen
+                      ? "Close photo series"
+                      : "View photo series"}
                   </span>
                 </button>
                 <div
@@ -607,7 +683,9 @@ export function Sections() {
                     <>
                       <div className="mb-5 flex items-end justify-between gap-4">
                         <h3 className="t-title">Selected photographs</h3>
-                        <span className="t-meta text-muted-foreground">12 photographs</span>
+                        <span className="t-meta text-muted-foreground">
+                          12 photographs
+                        </span>
                       </div>
                       <div className="photography-grid">
                         {PHOTOGRAPHS.map((photo) => (
@@ -636,13 +714,21 @@ export function Sections() {
                 data-reveal
               >
                 <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
+                  <span className="t-meta text-signal">
+                    0{index + 1} / PERSONAL
+                  </span>
+                  <Icon
+                    size={19}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="text-signal"
+                  />
                 </div>
                 <h3 className="t-title mt-5">{title}</h3>
                 <p className="t-body mt-3 text-muted-foreground">{detail}</p>
                 <p className="t-meta mt-4 text-muted-foreground">
-                  Trinity College London <span className="mx-2 text-signal">/</span>
+                  Trinity College London{" "}
+                  <span className="mx-2 text-signal">/</span>
                   Grade 4 Electronic Keyboards · 2018
                 </p>
                 <Accordion
@@ -650,7 +736,10 @@ export function Sections() {
                   collapsible
                   className="mt-5 border-t border-border"
                 >
-                  <AccordionItem value="trinity-music-certificate" className="border-0">
+                  <AccordionItem
+                    value="trinity-music-certificate"
+                    className="border-0"
+                  >
                     <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
                       View Trinity certificate
                     </AccordionTrigger>
@@ -675,14 +764,21 @@ export function Sections() {
                 data-reveal
               >
                 <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
-                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
+                  <span className="t-meta text-signal">
+                    0{index + 1} / PERSONAL
+                  </span>
+                  <Icon
+                    size={19}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="text-signal"
+                  />
                 </div>
                 <h3 className="t-title mt-5">{title}</h3>
                 <p className="t-body mt-3 text-muted-foreground">{detail}</p>
               </article>
-            )
-          ))}
+            ),
+          )}
         </div>
       </Section>
       {c.projects.length > 0 && (
@@ -939,7 +1035,9 @@ export function Sections() {
               />
             </div>
             <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
-              <span className="t-meta text-signal">Field note / PGDM / 2026</span>
+              <span className="t-meta text-signal">
+                Field note / PGDM / 2026
+              </span>
               <div>
                 <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
                   Tarang <span className="text-signal">2026.</span>
@@ -971,23 +1069,25 @@ export function Sections() {
                   Tarang had several rounds. The first was a marketing quiz,
                   which went well. In the second, we had to build something
                   creative from a small kit of coloured paper, plastic covers,
-                  paper cups, a pencil, tape, glue, ice-cream sticks and a blade.
+                  paper cups, a pencil, tape, glue, ice-cream sticks and a
+                  blade.
                 </p>
                 <p>
                   We made a gravity sorter intended to send objects of different
                   masses along separate paths. We imagined adapting it for a
-                  low-cost rainwater system: channel water one way and wet leaves
-                  another. I liked that the idea started with a practical problem
-                  rather than with how the model would look on a table.
+                  low-cost rainwater system: channel water one way and wet
+                  leaves another. I liked that the idea started with a practical
+                  problem rather than with how the model would look on a table.
                 </p>
                 <p>
-                  We were eliminated after that round. It stung because I thought
-                  the build challenge suited us. The quiz tested what we already
-                  knew; this round asked us to make something from the materials
-                  in front of us. We ran out of time to make the sorter work
-                  consistently and had not tested it enough to claim reliability.
-                  Next time I’ll make a rough working version early, test the core
-                  mechanism before adding detail, and keep the pitch concise.
+                  We were eliminated after that round. It stung because I
+                  thought the build challenge suited us. The quiz tested what we
+                  already knew; this round asked us to make something from the
+                  materials in front of us. We ran out of time to make the
+                  sorter work consistently and had not tested it enough to claim
+                  reliability. Next time I’ll make a rough working version
+                  early, test the core mechanism before adding detail, and keep
+                  the pitch concise.
                 </p>
               </AccordionContent>
             </AccordionItem>
@@ -1019,9 +1119,9 @@ export function Sections() {
                   </h3>
                   <p className="t-body mt-3 text-muted-foreground">
                     I represented MBS with Arunima A S, Aleena L Maliackal and
-                    Nikhil R at St. Albert’s College. A draw assigned me to argue
-                    for the motion, “Kerala is a great place to live, but not to
-                    build a career.”
+                    Nikhil R at St. Albert’s College. A draw assigned me to
+                    argue for the motion, “Kerala is a great place to live, but
+                    not to build a career.”
                   </p>
                   <p className="t-body mt-3 text-muted-foreground">
                     With 90 seconds per speaker, I had to make a clear case
@@ -1030,8 +1130,10 @@ export function Sections() {
                   </p>
                 </div>
                 <p className="t-meta border-t border-border pt-4 text-muted-foreground">
-                  Kerala Edition <span className="text-foreground">2026–27</span>
-                  <span className="mx-2 text-signal">/</span> Intercollegiate debate
+                  Kerala Edition{" "}
+                  <span className="text-foreground">2026–27</span>
+                  <span className="mx-2 text-signal">/</span> Intercollegiate
+                  debate
                 </p>
               </figcaption>
             </figure>
@@ -1041,15 +1143,33 @@ export function Sections() {
               className="learning-team mb-10 border-t border-border pt-6"
               data-reveal
             >
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <h3
-                    id="learning-team-title"
-                    className="font-grotesk text-2xl font-semibold tracking-tight sm:text-3xl"
-                  >
-                    Learning team
-                  </h3>
+              <div className="flex flex-wrap items-center justify-between gap-5">
+                <div className="flex min-w-0 items-center gap-4">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden border border-border bg-white p-1.5">
+                    <img
+                      src="/images/team-triumphants-logo.png"
+                      alt="Team Triumphants logo: ants climb together toward a flag, with the tagline Small Steps, Big Wins."
+                      width={831}
+                      height={832}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3
+                      id="learning-team-title"
+                      className="font-grotesk text-2xl font-semibold tracking-tight sm:text-3xl"
+                    >
+                      Team Triumphants
+                    </h3>
+                    <p className="t-body mt-2 max-w-[60ch] text-muted-foreground">
+                      Triumph + ants: small steps, taken together, can make a
+                      difference.
+                    </p>
+                  </div>
                 </div>
+                <span className="t-meta text-signal">PGDM learning team</span>
               </div>
               <ul className="learning-team-list mt-4 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
                 {LEARNING_TEAM.map((member) => (
@@ -1163,7 +1283,9 @@ export function Sections() {
                 <Target size={20} strokeWidth={1.6} aria-hidden="true" />
                 <div>
                   <h3 className="t-title">Long-term goals</h3>
-                  <p className="t-meta mt-1 text-muted-foreground">5–10 years</p>
+                  <p className="t-meta mt-1 text-muted-foreground">
+                    5–10 years
+                  </p>
                 </div>
               </header>
               <ol className="career-goal-list">
@@ -1181,11 +1303,7 @@ export function Sections() {
         </Section>
       )}
       {selected === "mgmt" && internshipReflection?.reflection && (
-        <Section
-          id="reflections"
-          number="11"
-          title="Personal Reflections"
-        >
+        <Section id="reflections" number="11" title="Personal Reflections">
           <div className="internship-reflection" data-reveal>
             <div className="internship-reflection-photo">
               {internshipReflection.reflectionPhoto && (
@@ -1210,7 +1328,10 @@ export function Sections() {
                     internshipReflection.reflection.reconstructing,
                   ] as const
                 ).map((text) => (
-                  <p className="reflection-stage text-sm leading-relaxed" key={text}>
+                  <p
+                    className="reflection-stage text-sm leading-relaxed"
+                    key={text}
+                  >
                     {text}
                   </p>
                 ))}
@@ -1222,7 +1343,10 @@ export function Sections() {
             collapsible
             className="leadership-reflection-panel mt-8 border border-border bg-surface/40"
           >
-            <AccordionItem value="leadership-lab-reflection" className="border-0">
+            <AccordionItem
+              value="leadership-lab-reflection"
+              className="border-0"
+            >
               <AccordionTrigger className="min-h-12 gap-5 px-5 py-4 text-left hover:no-underline sm:px-7">
                 <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <span className="t-title">Leadership Lab</span>
@@ -1270,7 +1394,10 @@ export function Sections() {
                   collapsible
                   className="border border-border bg-background/40"
                 >
-                  <AccordionItem value="personal-leadership-map" className="border-0">
+                  <AccordionItem
+                    value="personal-leadership-map"
+                    className="border-0"
+                  >
                     <AccordionTrigger className="min-h-12 px-4 py-3 text-left hover:no-underline sm:px-5">
                       <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                         <span className="t-title">Personal Leadership Map</span>
@@ -1331,7 +1458,9 @@ export function Sections() {
                     </p>
                   </li>
                   <li className="border-t border-border pt-3">
-                    <p className="t-meta text-signal">02 / Artificial intelligence</p>
+                    <p className="t-meta text-signal">
+                      02 / Artificial intelligence
+                    </p>
                     <p className="mt-2 text-sm leading-relaxed">
                       China’s AI bubble debate and the possibility of a market
                       correction.
@@ -1346,8 +1475,8 @@ export function Sections() {
                   <li className="border-t border-border pt-3">
                     <p className="t-meta text-signal">04 / Diversification</p>
                     <p className="mt-2 text-sm leading-relaxed">
-                      GAIL’s proposed move into the data centre business and
-                      its potential use of existing infrastructure.
+                      GAIL’s proposed move into the data centre business and its
+                      potential use of existing infrastructure.
                     </p>
                   </li>
                 </ul>
@@ -1357,11 +1486,7 @@ export function Sections() {
         </Section>
       )}
       {selected === "mgmt" && c.futureDevelopment && (
-        <Section
-          id="development"
-          number="12"
-          title="Future Development Plan"
-        >
+        <Section id="development" number="12" title="Future Development Plan">
           <p className="t-body mb-7 max-w-[66ch] text-muted-foreground">
             Priorities for the next stage of the PGDM and work-integrated
             experience. I will add outcomes as they become concrete and
