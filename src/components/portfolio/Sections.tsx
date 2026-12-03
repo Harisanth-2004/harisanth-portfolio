@@ -485,7 +485,239 @@ export function Sections() {
           {c.clubs.map((activity, index) => (
             <article
               key={activity.club}
-              className="club-card bordm玥戦於户q玘t                      >
+              className="club-card border border-border bg-surface/40 p-5 sm:p-6"
+              data-reveal
+            >
+              <p className="t-meta text-signal">
+                {String(index + 1).padStart(2, "0")} / {activity.period}
+              </p>
+              <h3 className="t-title mt-5">{activity.role}</h3>
+              <p className="mt-2 text-sm text-signal">{activity.club}</p>
+              <p className="t-body mt-4 text-muted-foreground">
+                {activity.summary}
+              </p>
+            </article>
+          ))}
+        </div>
+        {selected === "eng" && (
+          <figure
+            className="tarang-feature ksum-feature mt-8 grid overflow-hidden border border-border bg-surface/50 md:grid-cols-[1.45fr_.55fr]"
+            data-reveal
+          >
+            <div className="ksum-gallery overflow-hidden">
+              <img
+                src={ksumSelfiePhoto}
+                alt="IEDC MITS team on an invited innovation tour at Kerala Startup Mission, Calicut"
+                width={1280}
+                height={960}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={ksumCohortPhoto}
+                alt="Student group at Kerala Startup Mission, Kochi, during a visit connected to IEEE CORE"
+                width={1280}
+                height={848}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="tarang-caption flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-8">
+              <span className="t-meta text-signal">
+                Field note / IEDC MITS 路 IEEE
+              </span>
+              <div>
+                <h3 className="font-grotesk text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Innovation tours<span className="text-signal">.</span>
+                </h3>
+                <p className="t-body mt-3 text-muted-foreground">
+                  An invited IEDC MITS innovation tour at KSUM Calicut, and a
+                  separate KSUM Kochi visit connected with CORE, organised by
+                  IEEE.
+                </p>
+              </div>
+              <p className="t-meta border-t border-border pt-4 text-muted-foreground">
+                KSUM Calicut <span className="mx-2 text-signal">/</span> KSUM
+                Kochi
+              </p>
+            </figcaption>
+          </figure>
+        )}
+      </Section>
+      <Section id="hobbies" number="06" title="Hobbies & interests">
+        <div
+          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
+        >
+          {[
+            {
+              title: "Photography",
+              detail: "Off-center frames, close details and familiar places seen differently.",
+              Icon: Camera,
+            },
+            {
+              title: "Music",
+              detail: "Listening to music is one of my favourite ways to reset and recharge.",
+              Icon: Music2,
+            },
+            {
+              title: "Cars",
+              detail: "I have a lasting interest in cars, from their design to the engineering behind them.",
+              Icon: CarFront,
+            },
+          ].map(({ title, detail, Icon }, index) => (
+            title === "Photography" ? (
+              <div
+                key={title}
+                className="photography-card-wrap"
+                data-reveal
+              >
+                <button
+                  type="button"
+                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
+                  aria-expanded={photographyOpen}
+                  aria-controls="photography-gallery"
+                  onClick={() => setPhotographyOpen((open) => !open)}
+                >
+                  <span className="flex items-center justify-between border-b border-border pb-4">
+                    <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
+                    <span className="flex items-center gap-3 text-signal">
+                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+                      <ChevronDown
+                        size={16}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
+                      />
+                    </span>
+                  </span>
+                  <span className="t-title mt-5 block">{title}</span>
+                  <span className="t-body mt-3 block text-muted-foreground">{detail}</span>
+                  <span className="t-meta mt-5 block text-signal" aria-hidden="true">
+                    {photographyOpen ? "Close photo series" : "View photo series"}
+                  </span>
+                </button>
+                <div
+                  id="photography-gallery"
+                  className="photography-edit mt-8 border-t border-border pt-6"
+                  role="region"
+                  aria-label="Selected photographs"
+                  hidden={!photographyOpen}
+                >
+                  {photographyOpen && (
+                    <>
+                      <div className="mb-5 flex items-end justify-between gap-4">
+                        <h3 className="t-title">Selected photographs</h3>
+                        <span className="t-meta text-muted-foreground">12 photographs</span>
+                      </div>
+                      <div className="photography-grid">
+                        {PHOTOGRAPHS.map((photo) => (
+                          <figure className="photography-frame" key={photo.src}>
+                            <div className="photography-image-frame">
+                              <img
+                                src={`/photography/${photo.src}`}
+                                width={photo.width}
+                                height={photo.height}
+                                alt={photo.alt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </figure>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : title === "Music" ? (
+              <article
+                key={title}
+                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                data-reveal
+              >
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
+                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
+                </div>
+                <h3 className="t-title mt-5">{title}</h3>
+                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
+                <p className="t-meta mt-4 text-muted-foreground">
+                  Trinity College London <span className="mx-2 text-signal">/</span>
+                  Grade 4 Electronic Keyboards 路 2018
+                </p>
+              </article>
+            ) : (
+              <article
+                key={title}
+                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                data-reveal
+              >
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <span className="t-meta text-signal">0{index + 1} / PERSONAL</span>
+                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" className="text-signal" />
+                </div>
+                <h3 className="t-title mt-5">{title}</h3>
+                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
+              </article>
+            )
+          ))}
+        </div>
+      </Section>
+      {c.projects.length > 0 && (
+        <Section id="projects" number="07" title="Projects and achievements">
+          {c.projects.map((project, i) => (
+            <article
+              key={project.id}
+              className="project-row grid gap-8 border border-border bg-surface/40 p-5 sm:p-7 md:grid-cols-[1fr_1.3fr]"
+              data-reveal
+            >
+              <div>
+                <p className="t-meta mb-6 text-signal">
+                  P / {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="t-title max-w-[26ch]">{project.title}</h3>
+                <p className="t-meta mt-4 text-muted-foreground">
+                  {project.kind}
+                </p>
+                {project.report ? (
+                  <div className="mt-6">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      aria-expanded={openReports[selected].includes(project.id)}
+                      aria-controls={`project-report-${project.id}`}
+                      onClick={() =>
+                        setOpenReports((previous) => ({
+                          ...previous,
+                          [selected]: previous[selected].includes(project.id)
+                            ? previous[selected].filter(
+                                (id) => id !== project.id,
+                              )
+                            : [...previous[selected], project.id],
+                        }))
+                      }
+                      className="min-h-11 rounded-none"
+                    >
+                      <FileText size={15} aria-hidden="true" />
+                      {openReports[selected].includes(project.id)
+                        ? "Hide report"
+                        : "View report"}
+                    </Button>
+                    {openReports[selected].includes(project.id) && (
+                      <div
+                        id={`project-report-${project.id}`}
+                        className="project-report-panel mt-5"
+                      >
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                          <span className="t-meta text-muted-foreground">
+                            Project report 路 84 pages
+                          </span>
+                          <a
+                            href={project.report}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="link-u inline-flex min-h-11 items-center gap-1 text-sm"
+                          >
                             Open in a new tab
                             <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
@@ -1011,6 +1243,38 @@ export function Sections() {
                   recognize those patterns and choose how to use them, rather
                   than pretend one side of me is not there.
                 </p>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="border border-border bg-background/40"
+                >
+                  <AccordionItem value="personal-leadership-map" className="border-0">
+                    <AccordionTrigger className="min-h-12 px-4 py-3 text-left hover:no-underline sm:px-5">
+                      <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                        <span className="t-title">Personal Leadership Map</span>
+                        <span className="text-sm font-normal text-muted-foreground">
+                          A visual reflection on my growth and values
+                        </span>
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="border-t border-border px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
+                      <figure>
+                        <img
+                          src="/images/personal-leadership-map.png"
+                          alt="Personal leadership map reflecting on beliefs, executive presence, saboteurs, growth mindset, support, strengths, values, dreams, and aspirations."
+                          width={2000}
+                          height={1294}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-auto w-full border border-border"
+                        />
+                        <figcaption className="t-caption mt-3">
+                          Personal Leadership Map 路 B Harisanth Krishna
+                        </figcaption>
+                      </figure>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
