@@ -1576,12 +1576,50 @@ export function Sections() {
         number={selected === "mgmt" ? "13" : "10"}
         title="Testimonials"
       >
-        <div className="border-t border-border py-6" data-reveal>
-          <p className="t-body max-w-[60ch] text-muted-foreground">
-            A space for reflections from people I’ve learned and worked
-            alongside.
+        <figure
+          className="border border-border bg-surface/40 p-5 sm:p-7 lg:p-9"
+          data-reveal
+        >
+          <p className="t-meta text-signal">
+            Mentor testimonial / EV bike project
           </p>
-        </div>
+          <blockquote className="mt-6 grid max-w-[78ch] gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p>
+              I had the pleasure of mentoring B Harisanth Krishna as my student
+              and working closely with him on an electric vehicle (EV) bike
+              project. Throughout our association, he demonstrated innovative
+              thinking, strong analytical abilities, and impressive management
+              skills.
+            </p>
+            <p>
+              What particularly stood out was his ability to look beyond the
+              technical aspects of the project and approach challenges from a
+              broader business and strategic perspective. His skills in
+              financial planning, people management, risk analysis, and
+              decision-making were commendable.
+            </p>
+            <p>
+              He has a natural ability to generate ideas, evaluate their
+              feasibility, anticipate potential risks, and coordinate
+              effectively with team members. His proactive attitude, leadership
+              qualities, and willingness to take responsibility make him a
+              valuable asset to any team.
+            </p>
+            <p>
+              I strongly recommend Harisanth for opportunities that require
+              innovation, strategic thinking, leadership, and business
+              management skills. I am confident that he will continue to excel
+              in his professional endeavours.
+            </p>
+          </blockquote>
+          <figcaption className="mt-8 border-t border-border pt-5">
+            <p className="t-title">Sandeep Brahmadev Kadam</p>
+            <p className="t-meta mt-1 text-muted-foreground">
+              Project Engineer · Muthoot Institute of Technology and Science
+              (CIDRIE)
+            </p>
+          </figcaption>
+        </figure>
       </Section>
       <Section
         id="contact"
