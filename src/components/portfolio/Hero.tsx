@@ -4,7 +4,7 @@ import { CONTENT, PERSON } from "@/lib/portfolio-data";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { Schematic } from "./Schematic";
 import { scrollToSection, usePortfolio } from "./state";
-import portrait from "@/assets/harisanth-portrait-new-cutout.png";
+import portrait from "@/assets/harisanth-portrait-transparent.webp";
 
 export function Hero() {
   const { mode, setMode, ready } = usePortfolio();
@@ -345,3 +345,4 @@ function HeroCta({
     </Button>
   );
 }
+
