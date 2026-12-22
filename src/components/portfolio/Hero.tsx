@@ -6,24 +6,6 @@ import { Schematic } from "./Schematic";
 import { scrollToSection, usePortfolio } from "./state";
 import portrait from "@/assets/harisanth-portrait-new-cutout.png";
 
-function Lines({
-  lines,
-  className = "",
-}: {
-  lines: string[];
-  className?: string;
-}) {
-  return (
-    <>
-      {lines.map((l, i) => (
-        <span key={i} className={`line ${className}`}>
-          <span className="line-inner">{l}</span>
-        </span>
-      ))}
-    </>
-  );
-}
-
 export function Hero() {
   const { mode, setMode, ready } = usePortfolio();
   const root = useRef<HTMLElement>(null);
@@ -223,7 +205,9 @@ export function Hero() {
         inert={mode !== "eng"}
         className="invisible absolute inset-0 z-10"
       >
-        <Schematic className="pointer-events-none absolute left-0 top-[10%] h-[42%] w-[min(100%,620px)] text-signal/20 sm:top-[8%] sm:h-[48%] lg:left-[2vw] lg:top-[14%] lg:h-[72%] lg:w-[min(47vw,660px)] lg:text-signal/25" />
+        <div className="hero-name-layer hero-name-back" aria-hidden="true">
+          <span className="hero-mega-word">HARISANTH<span className="text-signal">.</span></span>
+        </div>
         <figure aria-hidden="true" className="hero-portrait hero-portrait-eng">
           <img
             src={portrait}
@@ -234,26 +218,27 @@ export function Hero() {
             decoding="async"
           />
         </figure>
-        <div className="hero-scrim absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-auto lg:right-[5vw] lg:flex lg:w-[min(40vw,560px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
+        <div className="hero-name-layer hero-name-front" aria-hidden="true">
+          <span className="hero-mega-word hero-mega-word-outline">HARISANTH<span className="text-signal">.</span></span>
+        </div>
+        <div className="hero-scrim hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-auto lg:right-[5vw] lg:flex lg:w-[min(40vw,560px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
           <p
             data-stagger
-            className="t-meta flex items-center gap-3 text-signal"
+            className="hero-hud-kicker t-meta flex items-center gap-3 text-signal"
           >
             <span className="inline-block h-px w-8 bg-signal" />
             {eng.hero.meta}
           </p>
-          <h1 className="t-headline mt-5 font-grotesk">
-            <Lines lines={eng.hero.lines} />
-          </h1>
+          <h1 className="sr-only">{PERSON.name} · Engineering</h1>
           <p
             data-stagger
-            className="t-body mt-6 max-w-[42ch] text-muted-foreground"
+            className="hero-hud-lead t-body mt-6 max-w-[42ch] text-muted-foreground"
           >
             {eng.hero.summary}
           </p>
           <div
             data-stagger
-            className="hero-cta-group mt-8 flex flex-wrap gap-3"
+            className="hero-cta-group hero-hud-actions mt-8 flex flex-wrap gap-3"
           >
             <HeroCta onClick={() => scrollToSection("about")} primary>
               Explore academics
@@ -263,6 +248,9 @@ export function Hero() {
               <span className="hero-cta-short">PGDM →</span>
             </HeroCta>
           </div>
+          <a href="#education" onClick={(event) => { event.preventDefault(); scrollToSection("education"); }} className="hero-scroll-cue" aria-label="Scroll to education">
+            <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
 
@@ -273,6 +261,9 @@ export function Hero() {
         inert={mode !== "mgmt"}
         className="invisible absolute inset-0 z-10"
       >
+        <div className="hero-name-layer hero-name-back" aria-hidden="true">
+          <span className="hero-mega-word">HARISANTH<span className="text-signal">.</span></span>
+        </div>
         <Schematic variant="graph" className="management-graph" />
         <figure aria-hidden="true" className="hero-portrait hero-portrait-mgmt">
           <img
@@ -284,24 +275,23 @@ export function Hero() {
             decoding="async"
           />
         </figure>
-        <div className="hero-scrim hero-scrim-management absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-[20vw] lg:right-auto lg:flex lg:w-[min(42vw,520px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
-          <p data-stagger className="font-sans text-sm text-signal">
+        <div className="hero-name-layer hero-name-front" aria-hidden="true">
+          <span className="hero-mega-word hero-mega-word-outline">HARISANTH<span className="text-signal">.</span></span>
+        </div>
+        <div className="hero-scrim hero-scrim-management hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-[20vw] lg:right-auto lg:flex lg:w-[min(42vw,520px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
+          <p data-stagger className="hero-hud-kicker font-sans text-sm text-signal">
             {mgmt.hero.meta}
           </p>
-          <span data-rule className="mt-4 block h-px w-full bg-foreground/30" />
-          <h1 className="management-headline mt-6 font-grotesk font-medium">
-            <Lines lines={mgmt.hero.lines.slice(0, 1)} />
-            <Lines lines={mgmt.hero.lines.slice(1)} className="text-signal" />
-          </h1>
+          <h1 className="sr-only">{PERSON.name} · PGDM at Muthoot Business School</h1>
           <p
             data-stagger
-            className="t-body mt-6 max-w-[40ch] text-muted-foreground"
+            className="hero-hud-lead t-body mt-4 max-w-[40ch] text-muted-foreground"
           >
             {mgmt.hero.summary}
           </p>
           <div
             data-stagger
-            className="hero-cta-group mt-8 flex flex-wrap gap-3"
+            className="hero-cta-group hero-hud-actions mt-5 flex flex-wrap gap-3"
           >
             <a
               href={`https://${PERSON.linkedin}`}
@@ -317,6 +307,9 @@ export function Hero() {
               <span className="hero-cta-short">← B.Tech</span>
             </HeroCta>
           </div>
+          <a href="#education" onClick={(event) => { event.preventDefault(); scrollToSection("education"); }} className="hero-scroll-cue" aria-label="Scroll to education">
+            <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
 
@@ -352,4 +345,3 @@ function HeroCta({
     </Button>
   );
 }
-
