@@ -517,6 +517,16 @@ export function Sections() {
                 <div className="credential-meta">
                   {cert.issued && <span>{cert.issued}</span>}
                   {cert.note && <span>{cert.note}</span>}
+                  {cert.credential && (
+                    <a
+                      href={cert.credential}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="credential-link"
+                    >
+                      View certificate
+                    </a>
+                  )}
                   {cert.image ? (
                     <Button
                       type="button"
@@ -1685,4 +1695,3 @@ export function Sections() {
     </div>
   );
 }
-

@@ -127,6 +127,7 @@ export type Cert = {
   issued?: string;
   note?: string;
   image?: string;
+  credential?: string;
 };
 export type Achievement = {
   value?: number;
@@ -486,6 +487,26 @@ export const CONTENT: Record<Mode, ModeContent> = {
         note: "Online course completion",
         image: "/certificates/hp-life-critical-thinking-ai-era.png",
       },
+      {
+        name: "Operations Job Simulation",
+        issuer: "Goldman Sachs · Forage",
+        issued: "Dec 2026",
+        note: "Completed practical tasks in operations foundations and facilitating ultra-high net worth transactions.",
+        credential: "/certificates/goldman-sachs-operations-job-simulation.pdf",
+      },
+      {
+        name: "Claude Code in Action",
+        issuer: "Claude Academy",
+        issued: "Dec 2026",
+        credential: "/certificates/claude-code-in-action.pdf",
+      },
+      {
+        name: "AI Foundations",
+        issuer: "OpenAI Academy",
+        issued: "Dec 2026",
+        note: "AI, large language models, clear prompting, reviewing outputs, and responsible use.",
+        image: "/certificates/openai-ai-foundations.png",
+      },
     ],
     achievements: [
       {
@@ -521,4 +542,3 @@ export const COMPETITORS = [
   "Kerala Bank",
   "Muthoot FinCorp",
 ];
-

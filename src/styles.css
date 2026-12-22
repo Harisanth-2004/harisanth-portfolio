@@ -1309,6 +1309,14 @@ main p:not(.t-meta) {
   font-size: 0.75rem;
   letter-spacing: 0;
 }
+.credential-link {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.credential-link:hover {
+  color: var(--foreground);
+}
 .credential-image-wrap {
   grid-column: 1 / -1;
   overflow: hidden;
@@ -1669,4 +1677,3 @@ main p:not(.t-meta) {
     transform: scaleX(1);
   }
 }
-
