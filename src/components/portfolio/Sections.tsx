@@ -169,7 +169,6 @@ function Section({
   return (
     <section id={id} className="portfolio-section border-t border-border">
       <div className="section-top" data-reveal>
-        <span className="t-meta pt-2 text-signal">{number} /</span>
         <h2 data-section-title tabIndex={-1} className="t-section outline-none">
           {title}
           <span className="text-signal">.</span>
@@ -228,31 +227,7 @@ export function Sections() {
         motion: "(prefers-reduced-motion: no-preference)",
       },
       () => {
-        if (prefersReducedMotion()) return;
-        const context = gsap.context(() => {
-          gsap.utils
-            .toArray<HTMLElement>("[data-reveal]")
-            .forEach((element) => {
-              if (element.getBoundingClientRect().top < window.innerHeight)
-                return;
-              gsap.fromTo(
-                element,
-                { y: 5, opacity: 0.94 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.32,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity",
-                  scrollTrigger: {
-                    trigger: element,
-                    start: "top 96%",
-                    once: true,
-                  },
-                },
-              );
-            });
-        }, root);
+        const context = gsap.context(() => {}, root);
         return () => context.revert();
       },
     );

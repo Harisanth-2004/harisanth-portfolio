@@ -376,8 +376,8 @@ html.dark[data-mode="mgmt"] {
 }
 .philosophy-quote {
   align-self: start;
-  border-left: 2px solid var(--signal);
-  padding-left: clamp(1rem, 2vw, 1.75rem);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(1rem, 2vw, 1.75rem);
 }
 .philosophy-translation {
   margin-top: 1rem;
@@ -949,9 +949,7 @@ main p:not(.t-meta) {
 .experience-card[data-state="open"] {
   border-color: color-mix(in oklab, var(--signal) 60%, var(--border));
 }
-.education-row {
-  border-left: 2px solid color-mix(in oklab, var(--signal) 58%, transparent);
-}
+.education-row { border-left: 0; }
 .milestones-grid {
   row-gap: 1rem;
 }
@@ -1808,4 +1806,3 @@ main p:not(.t-meta) {
     transform: scaleX(1);
   }
 }
-
