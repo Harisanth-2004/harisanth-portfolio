@@ -4,6 +4,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Navigator } from "@/components/portfolio/Navigator";
 import { Sections } from "@/components/portfolio/Sections";
 import { PortfolioProvider } from "@/components/portfolio/state";
+import { Compact } from "@/components/portfolio/Compact";
 
 function InitialLoader() {
   const [ready, setReady] = useState(false);
@@ -93,6 +94,7 @@ function InitialLoader() {
 }
 
 export default function App() {
+  if (window.location.pathname === "/compact") return <Compact />;
   return (
     <PortfolioProvider>
       <InitialLoader />
@@ -100,6 +102,7 @@ export default function App() {
         Skip to main content
       </a>
       <Navigator />
+      <a className="compact-switch" href="/compact">Compact version</a>
       <main
         id="main-content"
         tabIndex={-1}
